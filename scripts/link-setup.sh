@@ -230,7 +230,8 @@ done
 # Baseline tests, one repo after the other (or one background job per repo with --parallel); results go to files.
 if [ $SKIP_TESTS = 0 ]; then
   for repo in "${REPOS[@]}"; do
-    [ -n "${R_DIR[$repo]:-}" ] || continue
+    # No baseline for a repo with a set-up blocker: its branch is not the one the link will work on.
+    [ -n "${R_DIR[$repo]:-}" ] && [ "${R_BLOCK[$repo]}" = 0 ] || continue
     if [ $PARALLEL = 1 ]; then
       ( s=$(now); baseline_repo "$repo" >"$LOG_DIR/$repo.result"; echo "$(( $(now) - s ))" >"$LOG_DIR/$repo.secs" ) &
     else

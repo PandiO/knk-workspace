@@ -53,8 +53,9 @@ something different from this skill, the prompt and charter win.
        exists (a later link of the same feature), checks it out, pulls and **merges** (never rebases) `origin/<base>`.
        Then `git push --dry-run origin <branch>` and the baseline (item 7) on the unchanged branch, one repo after
        the other (`--parallel` on a large machine). It never pushes.
-    3. Exit code 1 is a blocker (§ 4): a missing clone, a merge conflict with the base or a failed push dry run; the
-       row names it and the log path. Red baseline tests are reported in the table, not as a blocker.
+    3. Exit code 1 is a blocker (§ 4): a missing clone or wrong `origin`, a dirty clone, a merge conflict with the
+       base or a failed push dry run; the row names it and the log path, and that repo gets no baseline. Red
+       baseline tests are reported in the table, not as a blocker.
     4. Copy the summary table into your report block as the baseline. Before the final push, merge `origin/<base>`
        again (rerun it with `--skip-tests`).
     5. When the script is missing on your checkout or fails for a reason outside your link, do the same steps by
