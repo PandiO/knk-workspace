@@ -31,7 +31,7 @@
 | L3 stop waking finished sessions | #1026 | Merged into `main` (#1041 `8ffae44e`) and `next` (sync #1042 `0c030da3`) | `claude/token-wakeups-1026`: `43d0efd1` (2 commits on `main`) | [#1041](https://github.com/PandiO/knk-workspace/pull/1041) (`main`) | none (docs) | create_session `session_01R1w2UuD4tw3yQ2N6mwMpQ9` (§ 3.6) |
 | L4 coordinator hand-over, fewer wake-ups | #1024 | Merged into `main` (#1048 `a170fa6a`) and `next` (sync #1050 `7989f1ac`) | `claude/token-handover-1024`: `badec5dc` (1 commit on `main`) | [#1048](https://github.com/PandiO/knk-workspace/pull/1048) (`main`) | none (docs) | create_session `session_01R1w2UwgB6mB8qcMtKmYSwt` (§ 3.6) |
 | L5 reuse catalogue | #978 | Merged into `main` (#1044 `cf429b7d`) and `next` (#1045 `248ca828`; sync #1049 `5cb2e69a`) | `claude/reuse-catalogue-978`: `be067817` (3 commits + merge of `main` `405c82e4`, base `main`); `claude/reuse-catalogue-978-next`: `a3096162` (1 commit on `next` `b2e454f8`) | [#1044](https://github.com/PandiO/knk-workspace/pull/1044) (`main`), [#1045](https://github.com/PandiO/knk-workspace/pull/1045) (`next`) | none (docs) | create_session `session_01R1w2UvxEiZju9gUZgBsVjt` (§ 3.6) |
-| L6 fewer set-up turns | #1022 | Running (gate L1–L5 merged, checked 2026-11-27: all `rev-list` counts 0) | `claude/token-setup-1022` (base `main`) | — | — | subagent of coordinator 2 (§ 3.15) |
+| L6 fewer set-up turns | #1022 | In review (PR open) | `claude/token-setup-1022`: `2abfc3ce` (4 commits + merge of `main` `3bae8632`, base `main`) | [#1053](https://github.com/PandiO/knk-workspace/pull/1053) (`main`) | none (docs and script) | subagent of coordinator 2 (§ 3.15) |
 | L7 one docs session per chain | #1023 | Not started (gate: L1–L5 merged) | — | — | — | — |
 | L8 smoke-run session | #1025 | Not started (gate: L1–L5 merged) | — | — | — | — |
 
@@ -247,3 +247,36 @@ _(Each link appends its block here when it finishes.)_
     2. L7: "Shipping a change", at-merge item 3 (start a docs session right away) is in the core file, with its history in D13 and D15.8. Change both when the per-chain docs session lands.
     3. Any link adding a global rule: one line in the core file plus a dated `D<n>` entry in `decision-history.md`. Don't put dates or history in the core file.
     4. Orientation subagent trial: try it on two implementation links of L6–L8 (suggested: L6 and L8, which read the most skills). Switch it on with the prompt line in coordinator § 4.4.7 and measure against L7.
+
+### 4.6 L6 — Fewer set-up turns (#1022)
+
+1. **Scope done.**
+    1. New `scripts/link-setup.sh` (knk-workspace): one run does a link's set-up for every repo named: attach check (clone present, `origin` is the PandiO repo, base fetchable), branch from `origin/<base>` (an existing branch is fast-forwarded from its remote, flagged when it differs, then `origin/<base>` is merged in, never rebased; a conflict is aborted and reported), `git push --dry-run`, the baseline tests, then one summary table. It never pushes, rebases or deletes. Flags: `--branch` (required), `--base` (default `next`), `--root`, `--worktree <dir>`, `--depth`, `--skip-tests`, `--parallel`, `--log-dir`. Exit 1 on a blocker (missing clone or wrong origin, dirty clone, merge conflict, failed push dry run), and a blocked repo gets no baseline; red tests are reported, not a blocker.
+    2. `knk-link` § 1: items 4–8 become "run the script, read the summary" (item 4, with a by-hand fallback), status (5), toolchains installed by the environment's setup script (6), and the baseline table kept as the reference for what the script runs (7).
+    3. Cloud environment setup-script draft (not in git; the coordinator proposes it): installs MySQL, .NET 8, JDK 25 and `dotnet-ef`, then warms the caches when the repo is in the session: `npx npm@11 ci` (knk-web-app), `dotnet restore knkwebapi_v2.sln` (knk-web-api), `./gradlew testClasses` with `--max-workers=2`, Gradle repository retries and 3 attempts (knk-plugin). A failed warm-up never stops the session.
+    4. `docs/CHANGELOG.md` Unreleased entry.
+2. **Commits and heads.** knk-workspace `claude/token-setup-1022` at `2abfc3ce` (4 commits plus a merge of `origin/main` `3bae8632`, base `main`).
+3. **PRs.** [#1053](https://github.com/PandiO/knk-workspace/pull/1053) into `main` (`Closes #1022`). Not merged.
+4. **Tests, baseline → result.**
+    1. Baseline: docs and a new script on knk-workspace, no CI. `bash -n` ok.
+    2. Full run on all four repos from `next`, worktrees, rc 0 in 424 s (setup 2–3 s per repo): knk-web-api build 85 s + test 92 s, 5345 passed / 0 failed / 131 skipped (MySQL unset); knk-web-app `npm ci` 15 s, `test:ci` 44 s, `tsc` 29 s, build 44 s, 2951 passed; knk-plugin build 106 s, 7719 passed / 0 failed / 20 skipped; knk-workspace docs only. Push dry runs ok everywhere.
+    3. Edge cases: an unknown repo gives a MISSING row and exit 1; an existing branch is fast-forwarded from its remote and merged with the base (dry run only, nothing pushed, checked with `git ls-remote`); after the last change, `--base main --worktree --skip-tests` on knk-workspace alone: rc 0 in 3 s.
+    4. Environment draft run in this container: exit 0 in 43 s with warm caches. A cold Gradle warm-up failed on Maven Central 429s, which led to the retry loop.
+    5. Acceptance 1 (first edit by turn 25): owed: coordinator's Phase 0 rerun at the chain's end. Acceptance 2 (one summary instead of separate set-up steps): met by the script. Acceptance 3 (environment approval): pending: the coordinator proposes it.
+    6. Known reds: none.
+5. **Decisions (DESIGN § 4.3).**
+    1. *Default base `next`.* Chosen: `next`, the base of feature links once the branch model applies; agent workflow links pass `--base main`. Alternatives: (a) `main` by default — wrong for most feature links; (b) no default — one more thing every prompt must fill in.
+    2. *Sequential by default.* Chosen: one repo after the other, `--parallel` opt-in, because on 4 cores the web app's Jest tests timed out under the parallel load. Alternatives: (a) parallel by default — faster but red for load reasons.
+    3. *Existing branch.* Chosen: fast-forward only from its remote, then merge the base; a local branch that differs is flagged, not reset. Alternatives: (a) reset to the remote — could lose local work; (b) rebase — forbidden.
+    4. *New branches without upstream.* Chosen: `--no-track`, so a plain `git push` cannot go to the base. Alternatives: (a) track `origin/<base>` — a stray push target.
+    5. *Gradle 429s.* Chosen: longer Gradle repository retries plus one rebuild when the log shows 429 or a failed download. Alternatives: (a) no retry — cold caches fail the baseline; (b) a mirror — not configured.
+    6. *No baseline for a blocked repo.* Chosen: skip it, because its branch is not the one the link works on. Alternatives: (a) run anyway — minutes spent on the wrong tree.
+    7. *Cache warm-up in the environment's setup script, not in the link.* Chosen: the setup script, so each link starts with warm caches. Alternatives: (a) warm-up in the script — paid inside every link's turns.
+6. **Out of scope, noted.** None. The environment change itself is the coordinator's to propose.
+7. **Blockers.** None. Two earlier runs of this link were killed by container restarts; this third run picked up from the pushed branch and the saved run logs.
+8. **What the developer must do.** Approve the cloud environment setup-script change in its approval prompt when the coordinator proposes it; nothing else beyond the coordinator's merge of #1053 into `main` and `main` → `next`.
+9. **Notes for later links.**
+    1. L7, L8 and later links: run `scripts/link-setup.sh --branch <branch> --base <base> --worktree <scratchpad>/<link> <repo>...` from a knk-workspace checkout (as a subagent, always `--worktree`) and copy its summary table into your block as the baseline; rerun with `--skip-tests` before the final push to merge the base again.
+    2. Until #1053 merges, the script is only on `claude/token-setup-1022`; do the set-up by hand (`knk-link` § 1 on `main`).
+    3. Plugin baselines on a cold cache can hit Maven Central 429s; the script retries once. A remaining 429 failure is an environment issue, not a red test.
+    4. Coordinator: the Phase 0 rerun at the chain's end should check L7/L8's turn of first edit (≤ 25) for acceptance 1.
