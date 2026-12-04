@@ -1,7 +1,7 @@
 # Landmarks as a Domain subtype — smoke test
 
-**Status:** §§ 1–5 built and merged into `next` (2026-11-22: knk-web-api `8cc4511b`, `55d187d8`, `3bc3cfd5`; knk-plugin `14645895`; knk-web-app `8c9c3553`), not run by the developer. Fix link L4b (2026-11-24, in review): Landmark form seed v4 (the warp step for every area kind, LD26) in §§ 1, 4 and 5, and § 3.2 carried over from the off-road guide (#1009). § 1 is tier:3: run it before `next` is promoted. Steps tagged by the links. Smoke-run follow-ups (2026-12-04, in review, knk-web-api and knk-workspace `claude/landmark-followups-1055`): the Landmark display seed v3 in the preconditions and § 5 step 7 ([#1056](https://github.com/PandiO/knk-workspace/issues/1056)); a deleted landmark's Location gets the default name back so the orphan check lists it, § 3.2 step 6 ([#1055](https://github.com/PandiO/knk-workspace/issues/1055)). The branch names in the section notes are the links' branches, now merged.
-**Last updated:** 2026-12-04 (#1056: § 1.0 item 3.5 imports the Landmark display seed v3, which landmark pages need; § 3.2 precondition 1, § 4.0 item 3.4 and § 4 steps 4 and 6 point to it; new § 5 step 7 checks the page. #1055: § 3.2 step 6, a deleted landmark's Location gets the default name back and the orphan check lists it after the grace period; a plain domain's Location is listed only while its name is still `Location`); 2026-11-24 (fix link L4b: seed v4 with the warp step for every area kind, LD26, #1003, in § 1.0 item 3.4, § 1 steps 2–3, § 4.0, § 4 steps 1 and 4, § 5, and § 5 step 6, a point and a linked landmark as warp destinations; new § 3.2 with the steps of off-road §§ 6, 6.5 and 7 that §§ 1–5 did not cover, on the new model, #1009); 2026-11-22 (§ 1.0 item 1, steps 2, 3 and 14 aligned with L3, L4 and seed v3, asked by the chain coordinator, docs #1008); 2026-11-22 (status: all sections merged into `next`, docs #1008); 2026-11-22 (§ 3 updated to what L3 built, steps tagged, #985); 2026-11-22 (§ 5 added, fixes #952 and #1003; § 1.0 and § 4.0 name seed v3, L1b); 2026-11-22 (§ 4 updated to what L4 built, steps tagged, #986); 2026-11-22 (§ 2 updated to what L2 built, steps tagged, #984); 2026-11-22 (§ 1 updated to what L1 built, steps tagged, #983); 2026-11-22 (draft from the design, phases 1–4)
+**Status:** §§ 1–5 built and merged into `next` (2026-11-22: knk-web-api `8cc4511b`, `55d187d8`, `3bc3cfd5`; knk-plugin `14645895`; knk-web-app `8c9c3553`), not run by the developer. Fix link L4b (2026-11-24, in review): Landmark form seed v4 (the warp step for every area kind, LD26) in §§ 1, 4 and 5, and § 3.2 carried over from the off-road guide (#1009). § 1 is tier:3: run it before `next` is promoted. Steps tagged by the links. Smoke-run follow-ups (2026-12-04, in review, knk-web-api and knk-workspace `claude/landmark-followups-1055`): the Landmark display seed v3 in the preconditions and § 5 step 7 ([#1056](https://github.com/PandiO/knk-workspace/issues/1056)); a deleted landmark's Location gets the default name back so the orphan check lists it, § 3.2 step 6 ([#1055](https://github.com/PandiO/knk-workspace/issues/1055)); `/navigate` no longer lists a landmark's pin as a Location of its own, § 1 step 14 and § 3 step 5.1 ([#1058](https://github.com/PandiO/knk-workspace/issues/1058), knk-plugin and knk-workspace `claude/landmark-nav-pin-1058`). The branch names in the section notes are the links' branches, now merged.
+**Last updated:** 2026-12-04 (#1058: § 1 step 14 expects a single `/navigate Well` entry and § 3 step 5.1 no `location:` entry for a landmark's pin; the new `CatalogueProviderTest` cases are tagged); 2026-12-04 (#1056: § 1.0 item 3.5 imports the Landmark display seed v3, which landmark pages need; § 3.2 precondition 1, § 4.0 item 3.4 and § 4 steps 4 and 6 point to it; new § 5 step 7 checks the page. #1055: § 3.2 step 6, a deleted landmark's Location gets the default name back and the orphan check lists it after the grace period; a plain domain's Location is listed only while its name is still `Location`); 2026-11-24 (fix link L4b: seed v4 with the warp step for every area kind, LD26, #1003, in § 1.0 item 3.4, § 1 steps 2–3, § 4.0, § 4 steps 1 and 4, § 5, and § 5 step 6, a point and a linked landmark as warp destinations; new § 3.2 with the steps of off-road §§ 6, 6.5 and 7 that §§ 1–5 did not cover, on the new model, #1009); 2026-11-22 (§ 1.0 item 1, steps 2, 3 and 14 aligned with L3, L4 and seed v3, asked by the chain coordinator, docs #1008); 2026-11-22 (status: all sections merged into `next`, docs #1008); 2026-11-22 (§ 3 updated to what L3 built, steps tagged, #985); 2026-11-22 (§ 5 added, fixes #952 and #1003; § 1.0 and § 4.0 name seed v3, L1b); 2026-11-22 (§ 4 updated to what L4 built, steps tagged, #986); 2026-11-22 (§ 2 updated to what L2 built, steps tagged, #984); 2026-11-22 (§ 1 updated to what L1 built, steps tagged, #983); 2026-11-22 (draft from the design, phases 1–4)
 **Design:** [specs/landmark-domain/DESIGN.md](../specs/landmark-domain/DESIGN.md) · **Issue:**
 [PandiO/knk-workspace#976](https://github.com/PandiO/knk-workspace/issues/976)
 
@@ -105,12 +105,16 @@ the Migrations workflow on a fresh MySQL 8 database): skip them or run them by h
     already exists in world …". (A06)
 14. [partly automated: `LandmarkCommandArgsTest.theRadiusFormIsRefused_WithTheWayToARoundRegion`,
     `LandmarkAdminCommandTest.createWithARadius_IsRefusedWithTheUsageLine`, `LandmarkServiceTests.Write_ARadius_IsRefused`
-    (the API's own refusal, for a client that still sends a radius); by hand: in game] With the plugin from `next`
+    (the API's own refusal, for a client that still sends a radius),
+    `CatalogueProviderTest.aLandmarksPinNamedAfterIt_IsNotAlsoALocation` (one `/navigate Well` entry, #1058); by hand:
+    in game] With the plugin from `next`
     (L3) and `navigation.landmarks: true`, run `/knk landmark create Well` where you stand, then
     `/knk landmark create Pond radius 5`, then `/navigate Well`. **Expected:** `Well` is created as a point (`areaKind`
     `None`; "Created landmark Well (#<id>) …"); the radius form is refused by the plugin with "The radius area is gone:
     draw a round region with //sel cyl, then use region <id>." and the usage line `/knk landmark create <name> [region
-    <id>] | …` (no landmark is created); `/navigate Well` leads to it. § 3 step 6 checks the rest of `/knk landmark`.
+    <id>] | …` (no landmark is created); `/navigate Well` leads to it straight away: a single entry, with no "2 places
+    called Well" choice between `landmark:Well` and `location:Well` (the pin is named after the landmark but is not
+    listed as a Location of its own, #1058). § 3 step 6 checks the rest of `/knk landmark`.
     (LD08, A15)
 
 ## 2. Phase 2: API lists, discovery, warps and realtime (#984, tier:2)
@@ -191,6 +195,7 @@ discovery, warps and realtime § 3 (L3).*
 on a real Paper server with WorldGuard): skip them or run them by hand. `[partly automated: …; by hand: …]` names the
 part only a person can check. Test classes: knk-core `LandmarkRegionKindTest`, `LandmarkTransitionMessagesTest`,
 `DomainEffectDamageTest`, `AccessFlagSyncTest`, `LandmarkExtentTest`, `LandmarkWeightsTest`, `LandmarkProviderTest`,
+`CatalogueProviderTest` (#1058),
 `LandmarkCommandArgsTest`, `WarpTargetsTest`, `NavigationModelSnapshotTest`; knk-api-client `LandmarksApiImplTest`;
 knk-paper `LandmarkAdminCommandTest`, `NavigationServiceLandmarkTest`, `ModelLandmarksTest`,
 `HandleDestinationsLandmarkTest`, `DiscoveryLandmarkTest`, `LandmarkRealtimeTest`, `WgRegionIdTaskOutputTest`;
@@ -253,12 +258,18 @@ scenario `landmark-region-is-managed-under-its-parent`.*
    priority 30; neither has a category flag of its own (no `pvp`, `entry`, `mob-spawning`), so the town's `pvp deny`
    applies in the well. After the repair the well's parent and priority are back. (A13)
 5. [partly automated: `LandmarkProviderTest.theCatalogueSkipsLandmarkDomains_SoEachLandmarkIsListedOnce`,
+   `CatalogueProviderTest.aLandmarksPinNamedAfterIt_IsNotAlsoALocation`,
+   `CatalogueProviderTest.aPinCopiedFromASharedLocation_IsLeftOut_AndTheTownsOwnLocationIsListedOnce`,
+   `CatalogueProviderTest.aPlainNamedLocationIsStillListed`,
    `LandmarkProviderTest.anAreaWithSubRegions_IsItsMainRegion_WithTheOthersAsArrival`,
    `NavigationServiceLandmarkTest.anAreaIsReachedInsideASubRegion`,
    `NavigationServiceLandmarkTest.aLinkedDomainAreaIsReachedInTheParentsSubRegion`,
    `NavigationServiceLandmarkTest.standingInASubRegionIsAlreadyThere`; by hand: the routes in game] With the player:
     1. Type `/navigate ` and press Tab. **Expected:** each of the three landmarks is offered once (no second entry as a
-       domain).
+       domain). Its pin gets no `location:` entry of its own, whatever the pin is called: `/navigate <name of the town
+       well>` goes to the landmark without asking to choose. A pin copied from the town's spawn Location keeps that
+       Location's name but is not listed either, so `/navigate <name of the town's spawn Location>` finds the town's
+       own Location without a choice (#1058).
     2. From a spot outside both, `/navigate <name of the wild tower>` and walk into its sub-region first (not its main
        region). **Expected:** the route leads to the main region; arrival is announced on entering the sub-region.
     3. `/navigate <name of the market cross>` from outside the town and walk into the town (into its sub-region, if
