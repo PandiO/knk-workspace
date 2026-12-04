@@ -4,6 +4,31 @@ This is a human-readable record of capabilities merged into the V3 default branc
 
 ## Unreleased — on feature branches, not merged
 
+- **`/navigate` offers a landmark once: no more choosing between `landmark:Well` and `location:Well`**
+  ([PandiO/knk-workspace#1058](https://github.com/PandiO/knk-workspace/issues/1058), found in the smoke test of
+  [#976](https://github.com/PandiO/knk-workspace/issues/976) on 2026-12-04; branches `claude/landmark-nav-pin-1058` in
+  knk-plugin and knk-workspace, PRs into `next`; tier:1, no flag). knk-plugin: the destination engine's catalogue
+  (`CatalogueProvider`) leaves out a Location that is a landmark's pin. The landmark is listed by `LandmarkProvider`,
+  and its pin is named after it (a new pin) or after the Location it was copied from (LD17), which the API keeps (LD27),
+  so the pin was offered again as a `location:` entry and `/navigate <landmark>` asked the player to choose. A copied
+  pin no longer lists a second "Market Square" next to the town's own spawn Location either. The same rule covers a
+  listed Town, District or Structure whose spawn Location carries the domain's own name: `/navigate <domain>` no longer
+  asks to choose, and `/navigate <domain> spawn` leads to that Location. Every other named Location, a domain's spawn
+  with another name included, is listed as before. The navigation model's landmark now keeps its pin's Location id
+  (from `api/landmarks`), also in the snapshot file (`offline/navigation-model.json`, still schema 1, an additive
+  field). Compass lines resolve in the same list, so a line naming such a landmark now picks it (it was ambiguous and
+  left out). With `navigation.landmarks` off the model has no landmarks and a pin stays a plain Location (its only way
+  in); the older catalogue (`navigation.destination-engine: false`) never lists landmarks and is unchanged. Tests:
+  knk-core `CatalogueProviderTest` (eight new cases), `NavigationModelSnapshotTest`, `LandmarkExtentTest`; knk-api-client
+  `LandmarksApiImplTest`. knk-workspace: [landmark-domain smoke test](guides/landmark-domain-smoke-test.md) § 1 step 14
+  and § 3 step 5.1.
+  **Admin steps (deploy notes):**
+    1. None: no `config.yml` key, no API change, no migration. A snapshot file written by an older plugin has no pin ids,
+       so pins are listed until the first model refresh after start-up.
+    2. On the dev DB, Location 62 (the copy for the deleted test landmark #17) is no pin any more and is still called
+       "Market Square", so `/navigate Market Square` keeps offering two Locations until it is renamed or deleted (#1055
+       admin step 2).
+
 - **A deleted landmark's spot now shows up in the staff's orphaned-Location list, and every landmark has a page in the
   web app** ([PandiO/knk-workspace#1055](https://github.com/PandiO/knk-workspace/issues/1055) and
   [#1056](https://github.com/PandiO/knk-workspace/issues/1056), found in the smoke test of
