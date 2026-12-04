@@ -1,7 +1,7 @@
 # Landmarks as a Domain subtype — smoke test
 
-**Status:** §§ 1–5 built and merged into `next` (2026-11-22: knk-web-api `8cc4511b`, `55d187d8`, `3bc3cfd5`; knk-plugin `14645895`; knk-web-app `8c9c3553`), not run by the developer. Fix link L4b (2026-11-24, in review): Landmark form seed v4 (the warp step for every area kind, LD26) in §§ 1, 4 and 5, and § 3.2 carried over from the off-road guide (#1009). § 1 is tier:3: run it before `next` is promoted. Steps tagged by the links. The branch names in the section notes are the links' branches, now merged.
-**Last updated:** 2026-11-24 (fix link L4b: seed v4 with the warp step for every area kind, LD26, #1003, in § 1.0 item 3.4, § 1 steps 2–3, § 4.0, § 4 steps 1 and 4, § 5, and § 5 step 6, a point and a linked landmark as warp destinations; new § 3.2 with the steps of off-road §§ 6, 6.5 and 7 that §§ 1–5 did not cover, on the new model, #1009); 2026-11-22 (§ 1.0 item 1, steps 2, 3 and 14 aligned with L3, L4 and seed v3, asked by the chain coordinator, docs #1008); 2026-11-22 (status: all sections merged into `next`, docs #1008); 2026-11-22 (§ 3 updated to what L3 built, steps tagged, #985); 2026-11-22 (§ 5 added, fixes #952 and #1003; § 1.0 and § 4.0 name seed v3, L1b); 2026-11-22 (§ 4 updated to what L4 built, steps tagged, #986); 2026-11-22 (§ 2 updated to what L2 built, steps tagged, #984); 2026-11-22 (§ 1 updated to what L1 built, steps tagged, #983); 2026-11-22 (draft from the design, phases 1–4)
+**Status:** §§ 1–5 built and merged into `next` (2026-11-22: knk-web-api `8cc4511b`, `55d187d8`, `3bc3cfd5`; knk-plugin `14645895`; knk-web-app `8c9c3553`), not run by the developer. Fix link L4b (2026-11-24, in review): Landmark form seed v4 (the warp step for every area kind, LD26) in §§ 1, 4 and 5, and § 3.2 carried over from the off-road guide (#1009). § 1 is tier:3: run it before `next` is promoted. Steps tagged by the links. Smoke-run follow-ups (2026-12-04, in review, knk-web-api and knk-workspace `claude/landmark-followups-1055`): the Landmark display seed v3 in the preconditions and § 5 step 7 ([#1056](https://github.com/PandiO/knk-workspace/issues/1056)); a deleted landmark's Location gets the default name back so the orphan check lists it, § 3.2 step 6 ([#1055](https://github.com/PandiO/knk-workspace/issues/1055)). The branch names in the section notes are the links' branches, now merged.
+**Last updated:** 2026-12-04 (#1056: § 1.0 item 3.5 imports the Landmark display seed v3, which landmark pages need; § 3.2 precondition 1, § 4.0 item 3.4 and § 4 steps 4 and 6 point to it; new § 5 step 7 checks the page. #1055: § 3.2 step 6, a deleted landmark's Location gets the default name back and the orphan check lists it after the grace period; a plain domain's Location is listed only while its name is still `Location`); 2026-11-24 (fix link L4b: seed v4 with the warp step for every area kind, LD26, #1003, in § 1.0 item 3.4, § 1 steps 2–3, § 4.0, § 4 steps 1 and 4, § 5, and § 5 step 6, a point and a linked landmark as warp destinations; new § 3.2 with the steps of off-road §§ 6, 6.5 and 7 that §§ 1–5 did not cover, on the new model, #1009); 2026-11-22 (§ 1.0 item 1, steps 2, 3 and 14 aligned with L3, L4 and seed v3, asked by the chain coordinator, docs #1008); 2026-11-22 (status: all sections merged into `next`, docs #1008); 2026-11-22 (§ 3 updated to what L3 built, steps tagged, #985); 2026-11-22 (§ 5 added, fixes #952 and #1003; § 1.0 and § 4.0 name seed v3, L1b); 2026-11-22 (§ 4 updated to what L4 built, steps tagged, #986); 2026-11-22 (§ 2 updated to what L2 built, steps tagged, #984); 2026-11-22 (§ 1 updated to what L1 built, steps tagged, #983); 2026-11-22 (draft from the design, phases 1–4)
 **Design:** [specs/landmark-domain/DESIGN.md](../specs/landmark-domain/DESIGN.md) · **Issue:**
 [PandiO/knk-workspace#976](https://github.com/PandiO/knk-workspace/issues/976)
 
@@ -30,6 +30,14 @@ the Migrations workflow on a fresh MySQL 8 database): skip them or run them by h
        seeds, `Landmark` ("Landmark - Default (seed v4)", #1003, LD26; it supersedes seeds v3 and v2, which need not be
        imported), Make default. The seed v1 configuration, an imported v2 or v3 and the developer's edited form stay as
        they were; switch them off as default.
+    5. The Landmark display seed v3 imported and made the default for Landmark: the display configuration list, Import
+       / seeds, `Landmark.display` ("Landmark - Default (seed v3)", [#1056](https://github.com/PandiO/knk-workspace/issues/1056);
+       it supersedes seed v2, which need not be imported), Make default. An imported v2 stays as it was; switch it off as
+       default. Without a Landmark display configuration a landmark's page (`/display/Landmark/<id>`) doesn't open and
+       the View buttons of the Landmark dashboard are greyed out with "No display configuration – set one up via ⚙";
+       § 3.2 step 6, § 4 steps 4 and 6 and § 5 step 7 open landmark pages. Seed v3 is in knk-web-api `next` from the
+       #1056 fix on; an API before it offers only seed v2 ("Landmark - Default (seed v2)"), which opens the pages too,
+       without the Sub-regions section and the warp step's minimum title and premium tier.
 
 ### 1.1 Steps
 
@@ -305,7 +313,8 @@ for the parts no suite covers.*
 
 Preconditions, besides § 3.0:
 
-1. Deployed as § 3.0 item 1, with the Landmark form seed v4 as the default form (§ 1.0 item 3.4).
+1. Deployed as § 3.0 item 1, with the Landmark form seed v4 as the default form (§ 1.0 item 3.4) and the Landmark
+   display seed v3 as the default display (§ 1.0 item 3.5), for the landmark pages of step 6.
 2. Settings in the dev server's `config.yml` (restart after a change): `navigation.landmarks: true` and
    `navigation.destination-engine: true` for steps 8–27; `navigation.walk.enabled: true` and
    `navigation.preference-max: 4.0` (both the shipped defaults) for steps 19–26; `navigation.walk-links: true` for step
@@ -374,14 +383,28 @@ Steps:
 5. [automated: knk-web-app `e2e/landmarks.spec.ts` "content-only staff do not get the landmark type"] Log in as
    content-only staff and open `/dashboard/Landmark`. **Expected:** the dashboard opens another type; its explorer has
    no Landmark type. (O26; from off-road § 6.2 step 6)
-6. [partly automated: knk-web-api `LandmarkServiceTests.Delete_RemovesTheLandmark_AndLeavesThePinToTheRetentionCheck`;
-   knk-web-app `e2e/landmarks.spec.ts` "says when no landmark has the town as parent"; by hand: the delete in the web
-   app] As staff, create a point landmark "Scrap" with the wild tower as parent and open the wild tower's page: its
-   Landmarks panel lists "Scrap". Delete "Scrap" from the landmark list (its row, Delete, confirm) and open the wild
-   tower's page again. **Expected:** a message says "Scrap" was deleted; it is gone from the list; the wild tower's
-   panel says "No landmarks have <name of the wild tower> as their parent."; `GET api/landmarks/<its id>` answers
-   `404`; its Location stays and later shows in the orphaned-Location list (KNG-80), like a deleted domain's. (from
-   off-road § 6.2 step 7)
+6. [partly automated: knk-web-api `LandmarkServiceTests.Delete_RemovesTheLandmark_AndLeavesThePinToTheRetentionCheck`,
+   `LandmarkServiceTests.Delete_OfALandmarkOnATownsSpawn_GivesTheCopyTheDefaultName_AndLeavesTheTownsSpawnAlone`,
+   `LandmarkServiceTests.Delete_OfALandmarkWithAnEmbeddedPin_NamedAfterTheLandmark_GivesThePinTheDefaultName`,
+   `LandmarkServiceTests.Delete_KeepsThePinsName_WhenAGameSettingStillNamesIt`,
+   `LocationReleaseTests.ALandmarkOnATownsSpawn_IsDeleted_AndTheOrphanCheckListsItsCopiedLocation` (#1055: the delete,
+   the name and the orphan check on EF InMemory); knk-web-app `e2e/landmarks.spec.ts` "says when no landmark has the
+   town as parent"; by hand: the delete in the web app and the orphan list] As staff, create a point landmark "Scrap"
+   with the wild tower as parent and open the wild tower's page (`/display/Landmark/<id>`, precondition 1): its
+   Landmarks panel lists "Scrap". Note the id of "Scrap"'s Location (`locationId` in `GET api/landmarks/<its id>`).
+   Delete "Scrap" from the landmark list (its row, Delete, confirm) and open the wild tower's page again. Then, as
+   staff with `knk.admin.location.orphans`, `knk.admin.location.orphans.run` and `knk.admin.location.retention`,
+   open Staff → Player moderation → Orphaned Locations, set the grace period to 0 days in
+   its settings (note the old value) and click Run check now. **Expected:** a message says "Scrap" was deleted; it is
+   gone from the list; the wild tower's panel says "No landmarks have <name of the wild tower> as their parent.";
+   `GET api/landmarks/<its id>` answers `404`. Its Location stays, now named `Location` (it was named after "Scrap",
+   or after the Location its pin was copied from, LD17), and the check lists it as a new open item. With the grace
+   period left at its default (7 days) the check lists it only once the Location is older than that. Set the grace
+   period back afterwards; Keep or Delete the item as you like. A deleted town, district, structure or gate leaves its
+   Location in the list the same way only while its name is still `Location`: a name staff gave it keeps it out
+   (KNG-80). A landmark deleted before the #1055 fix kept its Location's name, so that Location is never listed: rename
+   it to `Location` or delete it by hand. ([#1055](https://github.com/PandiO/knk-workspace/issues/1055); from off-road
+   § 6.2 step 7)
 7. [automated: knk-web-api `LandmarkServiceTests.DeletingTheParent_MakesTheChildrenTopLevel_AndALinkedAreaAPoint`,
    `LandmarkServiceTests.DeletingAParentTown_ClearsTheLink`,
    `LandmarkAsDomainTests.Up_KeysLandmarksByTheDomainId_AndTheParentIsClearedOnDelete`] As staff, create "Old palace"
@@ -575,6 +598,8 @@ Steps:
     3. The Landmark form seed v4 as the default form (§ 1.0 item 3.4): its Region field and its "Access and
        messages" and "Sub-regions" steps show only with `Own region`; its "Warp destination" step shows for every area
        kind ([#1003](https://github.com/PandiO/knk-workspace/issues/1003), LD26, § 5 step 5).
+    4. The Landmark display seed v3 as the default display (§ 1.0 item 3.5), for the landmark pages
+       (`/display/Landmark/<id>`) of steps 4 and 6; without it they don't open.
 
 ### 4.1 Steps
 
@@ -601,14 +626,14 @@ Steps:
    (DESIGN § 4.3)", `landmarks.test.ts` "opens a landmark row …"] In the domain list, click Edit on the tower's row;
    go back and click Edit on the test town's row. **Expected:** the tower opens in the landmark form
    (`/forms/Landmark/edit/<id>`, "Landmark - Default (seed v4)"), the town in the domain form as before. With a Domain display configuration the rows are links, and the tower's row
-   opens the landmark's page (`/display/Landmark/<id>`). (DESIGN § 4.3)
+   opens the landmark's page (`/display/Landmark/<id>`, "Landmark - Default (seed v3)", § 4.0 item 3.4). (DESIGN § 4.3)
 5. [automated: `landmark-domain.spec.ts` "the parent picker shows the type and leaves out the landmark and its
    descendants (A18)", "a new landmark offers every domain as parent"] Edit the tower in the landmark form and click
    the Parent field. **Expected:** each option shows its type ("Type: Town", "Type: Landmark", …); neither the tower
    nor "Dais" is offered; in a new landmark's form every domain is offered. (A18)
 6. [automated: `landmark-domain.spec.ts` "lists its child landmarks, not the landmark itself",
    `DomainLandmarksPanel.test.tsx`, `landmarks.spec.ts` "a town's page"] Open the test town's page, then the tower's
-   page. **Expected:** the town's Landmarks panel lists the tower and the `LinkedDomain` landmark (not "Dais"); the
+   page (`/display/Landmark/<id>`, § 4.0 item 3.4). **Expected:** the town's Landmarks panel lists the tower and the `LinkedDomain` landmark (not "Dais"); the
    tower's panel lists "Dais" and not the tower itself; a landmark without children says "No landmarks have <name> as
    their parent.". (DESIGN § 6.3 item 3)
 7. [automated: `landmarks.spec.ts` "lists the landmarks with world, point, parent, area, region and /navigate"] Open
@@ -624,9 +649,10 @@ Steps:
    disabled (§ 2 step 4); "Add override" offers the landmarks with the type word Landmark; the player discoveries
    filter and the stats card list Landmark last. (A08, web side)
 
-## 5. Fixes picked up by the chain (#952, #1003)
+## 5. Fixes picked up by the chain (#952, #1003, #1056)
 
-*Built by fix link L1b (2026-11-22), knk-web-api `claude/landmark-domain-952` (charter § 3 item 8.1 and #1003);
+*Step 7 added 2026-12-04 by the #1056 fix (knk-web-api `claude/landmark-followups-1055`, tier:1): the Landmark display
+seed v3. Built by fix link L1b (2026-11-22), knk-web-api `claude/landmark-domain-952` (charter § 3 item 8.1 and #1003);
 step 5 changed and step 6 added by fix link L4b (2026-11-24), knk-web-api and knk-web-app
 `claude/landmark-warp-step-1003`: seed v4, the warp step for every area kind (developer decision LD26 on #1003). #952 is
 tier:2, #1003 tier:1. Steps tagged `[automated: …]` run in CI (knk-web-api xUnit, CI job Build and test; knk-web-app
@@ -644,7 +670,8 @@ person can check. Tests: `Services/TempNameHealTests`, `Services/Lootbox/Lootbox
        and `/rg info`), and an operator in game.
     2. A lootbox spawn area made through its form with a drawn region, so it is on `lootbox_area_<id>` (lootbox area
        region smoke test, `guides/lootbox-area-region-smoke-test.md`); note its id.
-    3. The Landmark form seed v4 as the default form (§ 1.0 item 3.4).
+    3. The Landmark form seed v4 as the default form (§ 1.0 item 3.4) and, for step 7, the Landmark display seed v3 as
+       the default display (§ 1.0 item 3.5).
 
 ### 5.1 Steps
 
@@ -690,3 +717,15 @@ person can check. Tests: `Services/TempNameHealTests`, `Services/Lootbox/Lootbox
    `/warp landmark:<name of the LinkedDomain landmark>`. **Expected:** both are listed with `"domainType": "Landmark"`
    and `available` true; each warp takes the player to that landmark's pin (a point landmark has no region, and the
    linked one warps to its own pin, not to its parent's spawn). Switch both warps off again. (LD26, #1003)
+7. [partly automated: knk-web-api
+   `DisplayConfigurationSeedFilesTests.LandmarkSeed_V3_ShowsEveryWarpSettingOfTheFormSeed_AndTheSubRegions_FromTheReadDto`
+   (the seed's warp fields match the form seed v4's, the Sub-regions collection, every field is in the read DTO),
+   `DisplayConfigurationSeedFilesTests` (every seed's dry run, import and export); by hand: the page with real data]
+   Open the display configuration list and check that "Landmark - Default (seed v3)" is the default for Landmark (an
+   imported v2 is not the default). Open the page of "the tower" (§ 1 step 6, with the sub-region of § 1 step 7) from
+   the Landmark dashboard (its row, View), then the page of the point landmark of § 1 step 3. **Expected:** both pages
+   open with the sections Landmark, Location, Area, Access and messages, Warp destination and Sub-regions. Warp
+   destination shows Warp destination, Price (gems), Minimum title (id), Minimum premium tier (id) and Discovered
+   landmarks only, for both. The tower's Sub-regions section lists its sub-region with its name and
+   `domain_<id>_sub_<n>`, and Edit opens the sub-region's form; the point landmark's Sub-regions section is empty.
+   ([#1056](https://github.com/PandiO/knk-workspace/issues/1056))

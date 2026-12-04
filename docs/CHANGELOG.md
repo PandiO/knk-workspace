@@ -4,6 +4,32 @@ This is a human-readable record of capabilities merged into the V3 default branc
 
 ## Unreleased — on feature branches, not merged
 
+- **A deleted landmark's spot now shows up in the staff's orphaned-Location list, and every landmark has a page in the
+  web app** ([PandiO/knk-workspace#1055](https://github.com/PandiO/knk-workspace/issues/1055) and
+  [#1056](https://github.com/PandiO/knk-workspace/issues/1056), found in the smoke test of
+  [#976](https://github.com/PandiO/knk-workspace/issues/976) on 2026-12-04; branches `claude/landmark-followups-1055` in
+  knk-web-api and knk-workspace, PRs into `next`; #1055 tier:2, #1056 tier:1, no flag). knk-web-api: deleting a landmark
+  gives its Location the default name `Location` back when no other row and no game setting uses it
+  (`Services/LocationRetention/LocationRelease.cs`, called from `LandmarkService.DeleteAsync`), so the Location
+  retention check (KNG-80), which lists only default-named Locations, lists it once it is past the grace period. Before,
+  the pin kept the name the code gave it (the name of the Location it was copied from, LD17, or the landmark's own name)
+  and was never listed. Developer decision 2026-12-04 on #1055: option 2, landmarks only; a deleted town's, district's
+  or structure's Location is still listed only while its name is `Location`, since a name staff gave it means it is kept
+  on purpose. A failed rename is logged and never fails the delete. New Landmark display seed v3 ("Landmark - Default
+  (seed v3)"): seed v2 plus the warp step's Minimum title and Minimum premium tier (as ids) and a Sub-regions section,
+  to match the Landmark form seed v4. knk-workspace:
+  [landmark-domain smoke test](guides/landmark-domain-smoke-test.md) § 1.0 item 3.5 (import the display seed; without a
+  Landmark display configuration landmark pages don't open), § 3.2 step 6 (the orphan list), § 4 steps 4 and 6 and new
+  § 5 step 7.
+  **Admin steps (deploy notes):**
+    1. Seeds: import `Landmark.display` ("Landmark - Default (seed v3)") from the display configuration seed panel and
+       make it the default for Landmark. It supersedes the display seed v2 of #983, which need not be imported; an
+       imported v2 stays in the database (switch it off as default).
+    2. A landmark deleted before this change kept its Location's name, so the orphan check never lists that Location:
+       rename it to `Location` or delete it by hand (on the dev DB: Location 62, the copy for the deleted test landmark
+       #17; Locations 60 and 61 belong to landmarks #15 and #16 and stay as they are).
+    3. No migration, no `config.yml` key, no API setting, no endpoint or access-rule change.
+
 - **Lighter start-up reading for agent sessions** ([PandiO/knk-workspace#1021](https://github.com/PandiO/knk-workspace/issues/1021),
   link L2 of the token efficiency chain, [#987](https://github.com/PandiO/knk-workspace/issues/987)) — no game change;
   developer-facing. knk-workspace branch `claude/token-startup-1021` (PR into `main`). The global agent instructions
