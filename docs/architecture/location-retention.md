@@ -1,7 +1,7 @@
 # Location retention — orphan detection, review panel, digest and teleport-to
 
 **Status:** Implemented, **live-tested by the developer and merged to trunk 2026-10-09** (knk-web-api `master` `c397585`, knk-web-app `main` `d10e3dd`, knk-plugin `main` `68a5310`) — Linear [KNG-80](https://linear.app/kngpandi/issue/KNG-80); [smoke test](../guides/location-retention-smoke-test.md)
-**Last updated:** 2026-10-09 (merged; smoke-test findings F1-F3: startup log, KNK `/tp` coordinate command, `/knk location` listing)
+**Last updated:** 2026-12-04 (§ 2 item 1: a deleted landmark's Location gets the default name back, #1055); 2026-10-09 (merged; smoke-test findings F1-F3: startup log, KNK `/tp` coordinate command, `/knk location` listing)
 **Related:** [KNG-21](https://linear.app/kngpandi/issue/KNG-21) currency alerts (the pattern reused here), [KNG-17](https://linear.app/kngpandi/issue/KNG-17) teleport engine, [KNG-43](https://linear.app/kngpandi/issue/KNG-43) unfinished FormSubmission cleanup, [KNG-62](https://linear.app/kngpandi/issue/KNG-62) group nodes in the web app
 
 ## 1. What this is
@@ -19,6 +19,11 @@ A Location is an orphan when all of these hold:
    the web app's location form default (`objectConfigs.tsx`) and world-task capture (`WorldBoundFieldRenderer.tsx`,
    the plugin's `LocationTaskHandler.resolveLocationName`). On MySQL the comparison follows the column collation, so
    `location` also counts as default.
+   Deleting a **landmark** gives its Location the default name back when no other row and no game setting uses it
+   (knk-web-api `Services/LocationRetention/LocationRelease.cs`, PandiO/knk-workspace#1055, landmark-domain DESIGN LD27):
+   a landmark's pin is named by the code (the name of the Location it was copied from, or the landmark's own name), not
+   by staff. A deleted town's, district's or structure's Location keeps its name, so it is listed only while that is
+   still the default.
 2. **No foreign key references it**, derived from the **EF Core model metadata**
    (`Services/LocationRetention/LocationReferenceGraph.cs`): every FK whose principal is `Location`, declared on any
    entity type, including shared-type join entities of many-to-many skip navigations. As of 2026-10-09:
