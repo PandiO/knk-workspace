@@ -1,6 +1,6 @@
 # Off-road navigation and landmarks chain — progress report
 
-**Status:** In review (2026-11-25): all merged into `next`, live tests settled, docs done; waits for promotion · **Last updated:** 2026-11-25 (docs merged, chain in review); 2026-11-25 (tests settled, docs session); 2026-11-24 (§ 6/§ 7 superseded); 2026-11-22 (§ 15 accepted, #976); 2026-11-21 (smoke sessions of 2026-11-21); 2026-11-21 (live test of 2026-11-20); 2026-11-20 (L7b step B merged); 2026-11-20 (L7b step A merged); 2026-11-19 (F2 block); 2026-11-18 (L9 block); 2026-11-18 (L5 block); 2026-11-18 (L8 step A block)
+**Status:** In review (2026-11-25): all merged into `next`, live tests settled (live re-run 2026-12-06), docs done; waits for promotion · **Last updated:** 2026-12-06 (live re-run of §§ 3, 5, 15 and § 16 step 4, decision 53); 2026-11-25 (docs merged, chain in review); 2026-11-25 (tests settled, docs session); 2026-11-24 (§ 6/§ 7 superseded); 2026-11-22 (§ 15 accepted, #976); 2026-11-21 (smoke sessions of 2026-11-21); 2026-11-21 (live test of 2026-11-20); 2026-11-20 (L7b step B merged); 2026-11-20 (L7b step A merged); 2026-11-19 (F2 block); 2026-11-18 (L9 block); 2026-11-18 (L5 block); 2026-11-18 (L8 step A block)
 
 **Issue:** [PandiO/knk-workspace#698](https://github.com/PandiO/knk-workspace/issues/698), links
 [#703](https://github.com/PandiO/knk-workspace/issues/703) (L1), [#704](https://github.com/PandiO/knk-workspace/issues/704) (L2),
@@ -360,6 +360,33 @@ on `next` (Decided 2026-11-17).
     contract). Follow-ups outside the chain: #1029–#1032; L6 (#706) on hold; phase 8 (#713) later. The feature issues
     stay `status:in-review` until the developer promotes `next`; #698 closes then. No link, session or check-in of this
     chain is running.
+53. **Developer's live re-run, 2026-12-06** (#698; DEV_SERVER_26.3, knk-plugin `next` `06338d6a`, knk-web-api `bf83df0`,
+    knk-web-app `8be9e24`; `navigation.walk-links: true`, the `guidance-v2` line removed; results on #705, #707, #852,
+    #990):
+    1. **§ 3 (#705).** Step 9 passed. The developer **confirmed the road-first defaults** `road-first-share` 0.6 and
+       `road-first-max-ratio` 1.5.
+       1. Steps 1, 2 and 5–8 were accepted without live testing. The dev world has no scene where a walk link is
+          taken: its only link pairs are at the keep and one Y fork.
+       2. In two tries no "A shorter route opened" message appeared. Improvements that are not 15 % shorter are kept
+          silently, and the log does not show which links were found.
+       3. Step 12 was not run.
+    2. **§ 5 (#707).** Steps 2, 5 and 6 passed, with real in-house grants. The route was Brink → Market Square with edge
+       35 at cost 3: `shortest` and `efficient` went east, `preferred` went west. Step 3 was accepted. In step 9 the
+       cost was reset, but the route check after it was not run. The test grants expire on 2026-12-07.
+    3. **§ 15 (#852).**
+       1. § 15.2 steps 1–3 passed.
+       2. The dev form configuration differs from the guide: the field is on step 7 "Navigation", labelled
+          "DefaultRouteMode", with no `enumValues`. This is recorded; no change was asked for.
+       3. § 15.2 step 4 and § 15.4 steps 1–7 were accepted. § 15.3 step 2 is not applicable. § 15.4 step 8 is done.
+    4. **§ 16 step 4 (#990)** passed.
+    5. **Not run:** § 9 step 10 and § 10.2 step 4. The developer stopped before the restart they need.
+    6. **New issues:**
+       1. #1065: the idea of a flat test world.
+       2. #1063: `/knk road status` also written to the console (side session; knk-plugin#128 and #1064 open).
+       3. #1066: a SignalR error for every `TerritoryChanged` while production is off (outside this chain).
+       4. A sighting on #1031.
+    7. **Settings:** the developer keeps `walk-links: true` and guidance v2 on on the dev server.
+    8. **Smoke guide status:** #1067 into `next`.
 
 ## 4. Link blocks
 
