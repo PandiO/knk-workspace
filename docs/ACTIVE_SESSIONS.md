@@ -1,6 +1,6 @@
 # Active Sessions
 
-**Status:** Living tracker · **Last updated:** 2026-11-29
+**Status:** Living tracker · **Last updated:** 2026-12-06
 
 Live tracker of in-progress work across the four Knights and Kings repos (`knk-workspace`, `knk-web-app`,
 `knk-web-api`, `knk-plugin`), referenced by `docs/ai-agents/GLOBAL_AGENT_INSTRUCTIONS.md`.
@@ -25,6 +25,7 @@ Live tracker of in-progress work across the four Knights and Kings repos (`knk-w
 
 | Feature | Repos / files claimed | Owner (human / session) | Status | Started | Last updated |
 |---|---|---|---|---|---|
+| Off-road live smoke §§ 3, 5, 15, 16 ([#698](https://github.com/PandiO/knk-workspace/issues/698)) | Dev server `DEV_SERVER_26.3` (claimed for live tests), its `config.yml` `navigation:`; knk-workspace smoke guide on `next`, chain report | Session, local desktop | **In progress:** setup checks | 2026-12-06 | 2026-12-06 |
 | Landmarks: `/navigate` lists a landmark twice, also as its pin Location ([#1058](https://github.com/PandiO/knk-workspace/issues/1058)) | `claude/landmark-nav-pin-1058` from `next`: knk-plugin `core/navigation/engine/`, knk-workspace smoke guide, CHANGELOG | Session, local desktop | **In review:** knk-plugin#127, knk-workspace#1059 not merged; CI running, Codex skipped (usage limit) | 2026-12-04 | 2026-12-04 |
 | Landmark smoke follow-ups: orphan check, display seed v3 ([#1055](https://github.com/PandiO/knk-workspace/issues/1055), [#1056](https://github.com/PandiO/knk-workspace/issues/1056)) | `claude/landmark-followups-1055` from `next`: knk-web-api, knk-workspace | Session, local desktop | **In review:** knk-web-api#87, knk-workspace#1057 not merged; CI, Codex pending | 2026-12-04 | 2026-12-04 |
 | Token efficiency chain — coordinator ([#987](https://github.com/PandiO/knk-workspace/issues/987); [report](reports/2026-11-27-token-efficiency-chain.md)) | knk-workspace from `main`: `.claude/skills/`, `docs/ai-agents/`, this board, `scripts/sessions-archive/` | Coordinator 2 `session_01R1w2UuEXhepWcgm7ApQ7rs`, cloud | In progress: L0–L5 merged (`main` and `next`); L6 (#1022) running | 2026-11-27 | 2026-11-27 |
