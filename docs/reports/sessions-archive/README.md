@@ -63,6 +63,7 @@ default branch's board by the time it merges. Two ways to bring it in:
 ## Files
 
 <!-- archive-index:start -->
+1. [2026-12](2026-12.md)
 1. [2026-11](2026-11.md)
 1. [2026-10](2026-10.md)
 1. [2026-09](2026-09.md)
