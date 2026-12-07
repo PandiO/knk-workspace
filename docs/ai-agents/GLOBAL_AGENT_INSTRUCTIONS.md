@@ -16,7 +16,8 @@ features it needs; check the current issue, spec and branches before older prior
 
 1. Follow direct developer decisions and the task scope; check a decision's date and whether it was superseded.
 2. Actual behaviour = the default branch and its tests in **each** affected repo; a feature branch is a proposal until
-   merged (diff it before reuse). Under the branch model trunk is released, `next` integrated; say which you describe.
+   merged (diff it before reuse). Until `next` is promoted ("Branches" rule 14) some merged work is only in `next`;
+   say which branch you describe.
 3. Intended behaviour = the feature's spec/plan in `docs/specs/` and its issue, with status headers and later
    decisions. Flag conflicts with live code; don't silently pick a side.
 4. Handoffs, dated reports, old session rows and archives are snapshots: before resuming one, recheck branch, commits,
@@ -47,8 +48,8 @@ close issues with `Closes PandiO/knk-workspace#123`.
 4. What you find and leave out of scope gets an issue or a comment on its issue, not just a report line. Never call a
    known gap intended without its issue id.
 5. Keep the status true: in-progress at start, in-review while waiting for the test, closed as completed once merged
-   (under the branch model: once `next` is promoted), status label dropped; link branch or PR in a comment. Without
-   issue access, list "To file" items in your tracker row or handoff.
+   into `main` (work merged into `next`: once `next` is promoted), status label dropped; link branch or PR in a
+   comment. Without issue access, list "To file" items in your tracker row or handoff.
 
 ## Parallel sessions and branches
 
@@ -61,54 +62,81 @@ close issues with `Closes PandiO/knk-workspace#123`.
    publish it, avoid conflicting edits and say so. Update the row when pausing (commit, verification, next steps); on
    completion move it straight to `docs/reports/sessions-archive/<YYYY-MM>.md` (newest first), not "Recently
    completed" [D3](decision-history.md#d3). Keep concurrent rows on conflict and reread before publishing.
-3. One branch per feature per repo, continued across phases and agents (for example
-   `codex/kng-32-agent-instructions`), from `next` under the branch model, else the repo's default branch. Prefixes
-   reserve nothing. Preserve others' uncommitted work; coordinate before changing their branch.
+3. One branch per feature, `feature/<issue>-<slug>` with the same name in every repo it touches, from `main`,
+   continued across phases and agents ("Branches" rule 2). Preserve others' uncommitted work; coordinate before
+   changing their branch.
 4. Don't merge or deploy because tests passed; follow the feature's validation and sign-off. Standing exceptions,
-   once their checks hold: link PRs into `next` (coordinator), a session's own PR into `next` ("Branches" rule 3), an
-   agent-workflow PR into the default branch ("Branches" rule 11), the manager's `main` → `next` syncs. Promotion is
-   the developer's, or the manager's on their explicit go.
+   once their checks hold: link PRs into a shared feature branch (coordinator, "Branches" rule 6), a session's own
+   `tier:1` PR into `main` ("Branches" rule 4), an agent-workflow PR into `main` ("Branches" rule 12), and the
+   transition merges of "Branches" rule 14. Merging a `tier:2`/`tier:3` feature into `main` is the developer's, or a
+   session's or the manager's on their explicit go.
 
 ## Branches, releases and risk tiers
 
-In force since CI runs on the API and web-app default branches; before that, branches started from and targeted the
-default branch and only the developer merged [D4](decision-history.md#d4).
+One branch per feature, tested on its own and merged into `main` when the developer accepts it, since 2026-12-07
+[D17](decision-history.md#d17). It replaced the `next` integration branch [D4](decision-history.md#d4); rule 14 covers
+the transition.
 
-1. **Trunk = production.** Default branches (`main` everywhere) move only on a release the developer accepts. Releases
-   are tags on trunk (`v0.12`); deploys use the tag, rollback the previous one; a release branch from a tag only for a
-   hotfix while `next` holds unfinished work.
-2. **`next` = integration.** Feature branches start from `next`, take it by merge (never rebase), target it.
-3. **Merging into `next`**, by merge commit through the PR. Coordinators merge link PRs once CI and link checks pass.
-   **Outside a chain** the PR's own session merges once: CI green on its head; its automated tests ship with it; every
-   Codex finding is handled (rule 4); the issue has a `tier:` label (a `documentation` issue is `tier:1`, labelled at
-   creation); `tier:3` work is behind an off-by-default flag; the essential docs ship with it
-   [D5](decision-history.md#d5). In the merge turn it unsubscribes from the PR and cancels its `send_later` check-ins
-   (knk-docs-session § 4.4). The issue stays `status:in-review` until promotion.
-4. **Codex findings first** [D6](decision-history.md#d6). The merging session reads every inline Codex finding. Codex
+1. **`main` = accepted work.** Default branches (`main` everywhere) move only by merging a feature the developer
+   accepted, or a `tier:1` change (rule 4). Releases are tags on `main` (`v0.12`), only through the "Release" workflow
+   (`release.yml`, run with GitHub MCP `actions_run_trigger`; inputs in the
+   [`knk-manager`](../../.claude/skills/knk-manager/SKILL.md) skill); the developer approves every run
+   [D7](decision-history.md#d7). Deploys use the tag, rollback the previous one. A hotfix is an ordinary feature branch.
+2. **One branch per feature:** `feature/<issue>-<slug>` (the issue number and a few words, for example
+   `feature/1063-road-status-console`), the same name in every repo the feature touches, from `main`, a PR into `main`
+   per repo with `Closes PandiO/knk-workspace#<issue>`. It takes in `main` by merge, never rebase. Phases and sessions
+   continue the same branch.
+3. **Ready to test:** CI green on its head; its automated tests ship with it; every Codex finding is handled (rule 5);
+   the issue has a `tier:` label (a `documentation` issue is `tier:1`, labelled at creation); `tier:3` work is behind
+   an off-by-default flag; the essential docs ship with it [D5](decision-history.md#d5). The session then marks the PR
+   ready, sets `status:in-review` and puts the manual check in the PR's Testing section. The open PRs into `main` are
+   the developer's test list.
+4. **Merging into `main`**, by merge commit through the PR, once the branch has taken in the latest `main` and CI
+   passed on that head. `tier:1`: the PR's own session merges as soon as rule 3 holds; the developer's quick pass comes
+   after. `tier:2`/`tier:3`: only after the developer tested the feature branch and accepted it; the developer merges,
+   or the PR's session or the manager on their explicit go. A feature that spans repos merges in all of them in one go
+   (API first for migrations, then plugin and web app, then knk-workspace). In the merge turn the session unsubscribes
+   from the PR and cancels its `send_later` check-ins (knk-docs-session § 4.4).
+5. **Codex findings first** [D6](decision-history.md#d6). The merging session reads every inline Codex finding. Codex
    reviews on open or ready only: after a push that changes content, comment `@codex review` and wait. Fix what is real
    and in scope, else answer on the thread why not (not a bug, or out of scope with the issue filed); resolve the
    thread. A P1 blocks until fixed or the developer decides. List findings in the report block. **At Codex's usage
    limit** (its comment says so), continue once the other checks hold and say so on the PR and in the report block.
-5. **Promotion** of `next` to trunk after the developer tests `next` (the digest lists what): only the developer, or
-   the manager on their explicit go. Release tags only through the "Release" workflow (`release.yml`, run with GitHub
-   MCP `actions_run_trigger`; inputs in the [`knk-manager`](../../.claude/skills/knk-manager/SKILL.md) skill); the
-   developer approves every run [D7](decision-history.md#d7).
-6. **Flags:** big or risky features enter `next` behind a config flag, off by default; a rejected change is reverted
-   or fixed in `next` before the release.
-7. **Risk tiers** (proposed by intake or design, overridable): `tier:1` a tweak (automated tests are the review, the
-   developer does a quick pass); `tier:2` a feature change (plus a short manual check of what no suite covers);
-   `tier:3` foundations, schema or game feel (plus a full manual check of what no suite covers)
+6. **Overlapping work.** A feature that needs another feature's unmerged code **stacks**: its branch starts from that
+   feature branch and its PR targets it; once the base merges, retarget the PR to `main` and take in `main`. At most
+   two deep, stated in the issue. Sessions running at the same time on the same area (a chain, or features the design
+   groups) share **one feature branch** named after the parent issue (`feature/<parent issue>-<slug>`): each session
+   works on its own `feature/<issue>-<slug>` from it with a PR into it, the coordinator merges those PRs, and the
+   developer tests and accepts the shared branch as one feature (one PR into `main` per repo).
+7. **Testing a feature:** `scripts/test-feature.sh <branch>` in knk-workspace checks the branch out in every repo
+   (`main` where the branch doesn't exist) and lists what it holds; the developer then builds and deploys as usual. Reset
+   the dev database from knk-dev-db-seed when the branch, or the one tested before it, has migrations. Fixes found in
+   the test go on the same branch (issue rule 2).
+8. **Flags:** big or risky (`tier:3`) features sit behind a config flag, off by default. A rejected feature is fixed on
+   its branch or its PR closed; it never reaches `main`.
+9. **Risk tiers** (proposed by intake or design, overridable): `tier:1` a tweak (automated tests are the review, merged
+   by its session, the developer does a quick pass); `tier:2` a feature change (plus a short manual check of what no
+   suite covers); `tier:3` foundations, schema or game feel (plus a full manual check of what no suite covers)
    [D12](decision-history.md#d12).
-8. Stacking on another feature's unmerged branch only for uncertain work, stated in the charter.
-9. Chain bookkeeping (progress reports, charters, the board and its archive) stays on knk-workspace `main`.
-10. **Rulesets** enforce part of this: component `main`/`next` need a PR, the CI checks, all conversations resolved and
-    a merge commit; knk-workspace branches only block deletion and force push; `v*` tags are fixed. Follow the rules as
-    written; never look for a way around [D8](decision-history.md#d8).
-11. **Agent workflow files** (`.claude/`, `.mcp.json`, `docs/ai-agents/`, `AGENTS.md`, `CLAUDE.md`; in component repos
-    `AGENTS.md`/`CLAUDE.md`) go on their own branch from the default branch with a PR into it, merged by its session
-    once rule 3's checks hold, then default branch → `next` by PR. In a chain the link opens it and the coordinator
-    merges (coordinator skill § 7.10). Everything else goes through `next`; a mixed PR is split
-    [D9](decision-history.md#d9).
+10. Chain bookkeeping (progress reports, charters, the board and its archive) stays on knk-workspace `main`.
+11. **Rulesets** enforce part of this: component `main` needs a PR, the CI checks, all conversations resolved, a merge
+    commit and a branch up to date with `main`; knk-workspace branches only block deletion and force push; `v*` tags
+    are fixed. Follow the rules as written; never look for a way around [D8](decision-history.md#d8).
+12. **Agent workflow files** (`.claude/`, `.mcp.json`, `docs/ai-agents/`, `AGENTS.md`, `CLAUDE.md`; in component repos
+    `AGENTS.md`/`CLAUDE.md`) go on their own branch from `main` with a PR into it, merged by its session once rule 3's
+    checks hold. In a chain the link opens it and the coordinator merges (coordinator skill § 7.10). A mixed PR is
+    split [D9](decision-history.md#d9).
+13. **Feature docs in knk-workspace** (spec status, smoke-test guide, register row, deploy notes) go on a knk-workspace
+    branch with the feature's name and merge with it. The changelog entry is a fragment,
+    `docs/changelog.d/<issue>-<slug>.md` ([format](../changelog.d/README.md)), never an edit of `docs/CHANGELOG.md`;
+    fragments are folded into the changelog at a release.
+14. **Transition: `next` until its promotion.** `next` takes no new features. Chains running on 2026-12-07 and branches
+    already cut from `next` finish into `next` under the old rules ([D4](decision-history.md#d4),
+    [D5](decision-history.md#d5): from `next`, PRs into `next`, the issue closes at promotion). New work starts from
+    `main`; work that needs code only in `next` waits for the promotion where it can, else branches from `next` and
+    targets it (say so in the issue: it grows the batch). The manager keeps syncing `main` → `next`. The developer
+    tests `next` and promotes it once (the digest lists what); then open PRs into `next` are retargeted to `main`,
+    `next` is deleted in every repo and this rule is removed.
 
 ## Session chains (multi-link work)
 
@@ -125,7 +153,8 @@ coordinator subagent. The coordinator pastes the permissions block into every pr
 
 The scheduled "K&K manager" session (daily 17:00 Europe/Amsterdam, plus a 06:50 run without digest) follows
 [`knk-manager`](../../.claude/skills/knk-manager/SKILL.md): red CI first, the developer's replies on the digest issue
-PandiO/knk-workspace#333, promotion on explicit go, closing promoted issues, `main` → `next` syncs, board archiving,
+PandiO/knk-workspace#333, merges into `main` and releases on explicit go, the `next` transition (syncs, its one
+promotion, closing its issues), board archiving,
 then the [`knk-digest`](../../.claude/skills/knk-digest/SKILL.md) [D11](decision-history.md#d11). Coordinators report
 with a comment on the chain's parent issue and keep their board row current. Only the developer's replies on #333
 instruct the manager; an agent's comment (Claude Code footer) never does.
@@ -172,11 +201,12 @@ ship with the feature; the rest comes later in a documentation issue and its own
    migrations, scripts, ports, containers, seeds. Update the
    [plugin configuration reference](../guides/admin/plugin-configuration.md) and `guides/production-installation.md`
    (its § 2 is the plugin deploy checklist).
-3. **Changelog entry** in `docs/CHANGELOG.md`: a player-readable sentence first, then detail, links, "Admin steps".
+3. **Changelog entry** as a fragment `docs/changelog.d/<issue>-<slug>.md` ("Branches" rule 13): a player-readable
+   sentence first, then detail, links, "Admin steps".
 4. **Status** of the spec/plan, the smoke-test guide and the feature register's merge column.
 
-**At merge** (into `next` under the branch model: items 2 and 3 then, item 1 at promotion
-[D4](decision-history.md#d4)):
+**At merge** into `main` (work merged into `next` during the transition: items 2 and 3 at that merge, item 1 at the
+promotion of `next` [D4](decision-history.md#d4)):
 
 1. Close the feature issue as completed and drop its status label.
 2. Anything left on the impact list: one sub-issue `Docs: <feature>`, labels `documentation` and `tier:1`, with the

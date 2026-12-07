@@ -47,7 +47,7 @@ Copy from the line below for each phase and replace every `<...>`.
 
 ### <n>.0 Preconditions
 
-1. Deployed: <API with migration <name> / web app / plugin build from `next`>.
+1. Deployed: <API with migration <name> / web app / plugin build from `feature/<issue>-<slug>`>.
 2. Settings: <`config.yml` keys with values, the flag `<key>: true`>.
 3. Accounts and data: <roles, a test town, a scenario, ...>.
 
