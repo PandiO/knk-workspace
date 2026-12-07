@@ -87,7 +87,7 @@ These tests pin every endpoint, so a new one makes them fail until you decide. U
 
 ## 4. Steps
 
-1. Branch per knk-link (from `next` once the branch model applies); baseline `dotnet build` and
+1. Branch `feature/<issue>-<slug>` from `main` (a link: from its chain branch, knk-link § 1.3); baseline `dotnet build` and
    `dotnet test Tests/knkwebapi_v2.Tests/knkwebapi_v2.Tests.csproj`.
 2. DTOs, then the repository method (+ interface), then the service method (+ interface), then the mapping.
 3. The controller action with its HTTP attribute, route (`{id:int}` constraints), access rule and status codes
