@@ -4,8 +4,8 @@ This repository is the canonical Knights and Kings documentation source. Read
 [global instructions](docs/ai-agents/GLOBAL_AGENT_INSTRUCTIONS.md) and
 [active sessions](docs/ACTIVE_SESSIONS.md) before changing anything. Check
 overlapping claims, publish a feature-scoped claim, and use the standing
-feature branch (or create one from `next` once the global branch model
-applies, until then from the current default branch).
+feature branch (or create `feature/<issue>-<slug>` from `main`; see the global
+instructions § Branches).
 
 For intended behavior consult the current feature plan and GitHub issue
 (`PandiO/knk-workspace` issues; Linear is a read-only archive since
@@ -21,9 +21,9 @@ Essential docs (docs impact list, deploy notes including plugin `config.yml` key
 ship with the feature before merge. At merge, put the remaining docs (guides, register, site/wiki pages) in a
 `documentation` sub-issue, start a new docs session for it right away with
 [the docs-session prompt](docs/ai-agents/docs-session-prompt.md) (the session follows the
-[`knk-docs-session` skill](.claude/skills/knk-docs-session/SKILL.md)), and close the feature issue. Once the `next` branch
-model applies, the sub-issue and docs session start at the merge into `next` and the feature issue is closed when the
-developer promotes `next` to trunk. See
+[`knk-docs-session` skill](.claude/skills/knk-docs-session/SKILL.md)), and close the feature issue. "Merge" is the merge
+of the feature branch into `main` once the developer accepted it; work still finishing into `next` (until its one
+promotion) starts the sub-issue and docs session at the merge into `next` and closes its issue at the promotion. See
 [global instructions § Shipping a change](docs/ai-agents/GLOBAL_AGENT_INSTRUCTIONS.md#shipping-a-change-documentation)
 and [documentation maintenance](docs/guides/developer/DOCUMENTATION_MAINTENANCE.md).
 

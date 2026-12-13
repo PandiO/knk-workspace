@@ -4,6 +4,9 @@ This is a human-readable record of capabilities merged into the V3 default branc
 
 ## Unreleased — on feature branches, not merged
 
+Since 2026-12-07 new entries are fragments in [`changelog.d/`](changelog.d/README.md) until a release folds them in
+(PandiO/knk-workspace#1070); the entries below are work that finished into `next` before its promotion.
+
 - **Lighter start-up reading for agent sessions** ([PandiO/knk-workspace#1021](https://github.com/PandiO/knk-workspace/issues/1021),
   link L2 of the token efficiency chain, [#987](https://github.com/PandiO/knk-workspace/issues/987)) — no game change;
   developer-facing. knk-workspace branch `claude/token-startup-1021` (PR into `main`). The global agent instructions
