@@ -1,6 +1,6 @@
 # Active Sessions
 
-**Status:** Living tracker · **Last updated:** 2026-12-06
+**Status:** Living tracker · **Last updated:** 2026-12-13
 
 Live tracker of in-progress work across the four Knights and Kings repos (`knk-workspace`, `knk-web-app`,
 `knk-web-api`, `knk-plugin`), referenced by `docs/ai-agents/GLOBAL_AGENT_INSTRUCTIONS.md`.
@@ -25,6 +25,7 @@ Live tracker of in-progress work across the four Knights and Kings repos (`knk-w
 
 | Feature | Repos / files claimed | Owner (human / session) | Status | Started | Last updated |
 |---|---|---|---|---|---|
+| Weekly docs drift check 2026-12-13 ([#292](https://github.com/PandiO/knk-workspace/issues/292); [report](reports/2026-12-13-weekly-docs-check.md)) | knk-workspace `main`: the report, the board | Scheduled cloud session | **In progress** | 2026-12-13 | 2026-12-13 |
 | Retire `next`: one branch per feature ([#1070](https://github.com/PandiO/knk-workspace/issues/1070)) | `claude/awesome-volta-kcz9f3` from `main`: knk-workspace global instructions (Branches), decision history (D17), workflow DESIGN § 2/§ 5, skills, docs-session prompt, developer guides, `docs/changelog.d/`, `scripts/test-feature.sh`, fast-check hook, PR template; knk-web-api, knk-plugin, knk-web-app `AGENTS.md` and PR template | Session, cloud ([session](https://claude.ai/code/session_01R1w2Uu23cfv6fRfNFkMGiS)) | **In review:** knk-workspace#1071, knk-web-api#88, knk-plugin#129, knk-web-app#80 open, watched for Codex/CI; merge together after the developer's review | 2026-12-07 | 2026-12-07 |
 | `/knk road status` also writes to the console ([#1063](https://github.com/PandiO/knk-workspace/issues/1063)) | `claude/road-status-console-1063` from `next`: knk-plugin `RoadAdminCommand`, knk-workspace CHANGELOG and guide lines (not the smoke status line) | Session, local desktop | **In review:** knk-plugin#128, knk-workspace#1064 open; CI running, Codex skipped (usage limit) | 2026-12-06 | 2026-12-06 |
 | Landmarks: `/navigate` lists a landmark twice, also as its pin Location ([#1058](https://github.com/PandiO/knk-workspace/issues/1058)) | `claude/landmark-nav-pin-1058` from `next`: knk-plugin `core/navigation/engine/`, knk-workspace smoke guide, CHANGELOG | Session, local desktop | **In review:** knk-plugin#127, knk-workspace#1059 not merged; CI running, Codex skipped (usage limit) | 2026-12-04 | 2026-12-04 |
