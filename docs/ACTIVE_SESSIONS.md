@@ -1,6 +1,6 @@
 # Active Sessions
 
-**Status:** Living tracker · **Last updated:** 2026-12-06
+**Status:** Living tracker · **Last updated:** 2026-12-13
 
 Live tracker of in-progress work across the four Knights and Kings repos (`knk-workspace`, `knk-web-app`,
 `knk-web-api`, `knk-plugin`), referenced by `docs/ai-agents/GLOBAL_AGENT_INSTRUCTIONS.md`.
