@@ -63,7 +63,6 @@ Live tracker of in-progress work across the four Knights and Kings repos (`knk-w
 
 | Feature | Repos touched | Finished | Notes / link |
 |---|---|---|---|
-| Weekly docs check 2026-12-20 ([#292](https://github.com/PandiO/knk-workspace/issues/292); [report](reports/2026-12-20-weekly-docs-check.md)) | knk-workspace report | 2026-12-20 | No merges; 34 documentation issues open, cap exceeded; no sessions started |
 
 ## Paused / blocked
 
