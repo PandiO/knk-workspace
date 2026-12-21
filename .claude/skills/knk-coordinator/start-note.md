@@ -24,8 +24,8 @@ coordinator as its subject. A pointer is not enough.)
    a cold-cache wake-up above 200k>, at <context>k context. It has ended: send it nothing.
 3. Charter: `docs/ai-agents/handoffs/<FEATURE>_CHAIN.md`. Progress report: `docs/reports/<date>-<feature>-chain.md`.
    Read the charter, report § 1–3, the newest link block (§ 4.<n>) and the open sub-issues; not the whole report.
-4. Rule set (§ 1.3): <the `next` branch model applies | old rules: nobody in the chain merges>, <and the charter's
-   exceptions, such as links from `main`>.
+4. Chain branch (§ 1.3): <`feature/<parent issue>-<slug>` | `next` (chain running on 2026-12-07)>, <and the
+   charter's exceptions, such as a stacked link>.
 5. Model for link sessions: <model id>.
 
 ## 2. Running now

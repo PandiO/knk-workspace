@@ -7,8 +7,8 @@
 #    Repository/ in this workspace, next to it, and up to three folders deep under the workspace's parent folder
 #    and under $HOME. When a repo has several clones, only the most recently active one is checked (newest of
 #    its index, its HEAD log and its changed files); the output names the checked and the ignored paths.
-# 2. A repo is checked only when it has source changes against its base (origin/next if it exists, else the
-#    default branch through origin/HEAD, origin/main or origin/master), committed or not, and the same state
+# 2. A repo is checked only when it has source changes against its base (the default branch through origin/HEAD,
+#    origin/main or origin/master, or origin/next while it exists if that one is nearer), committed or not, and the same state
 #    has not already passed. Only passes are remembered; skips and timeouts are tried again at the next stop.
 # 3. Checks (never a task that deploys): web app `npx tsc --noEmit`, API `dotnet build --no-restore -v q`,
 #    plugin `./gradlew compileJava compileTestJava -q`. For the plugin the hook looks for a JDK of the build's
@@ -52,9 +52,24 @@ skip_hint=""
 
 base_ref() {
   local r
-  for r in origin/next origin/HEAD origin/main origin/master; do
+  for r in origin/HEAD origin/main origin/master; do
     if git -C "$1" rev-parse -q --verify "$r^{commit}" >/dev/null 2>&1; then echo "$r"; return; fi
   done
+}
+
+# The merge base with the default branch, or with origin/next while it exists when that one is nearer (a branch
+# started from next during its transition, global "Branches" rule 14).
+base_commit() {
+  local base mb mbn
+  base=$(base_ref "$1")
+  [ -n "$base" ] && mb=$(git -C "$1" merge-base HEAD "$base" 2>/dev/null)
+  if git -C "$1" rev-parse -q --verify "origin/next^{commit}" >/dev/null 2>&1; then
+    mbn=$(git -C "$1" merge-base HEAD origin/next 2>/dev/null)
+    if [ -n "$mbn" ] && { [ -z "$mb" ] || git -C "$1" merge-base --is-ancestor "$mb" "$mbn" 2>/dev/null; }; then
+      mb="$mbn"
+    fi
+  fi
+  echo "$mb"
 }
 
 state_file() {
@@ -88,9 +103,7 @@ check_repo() {
   shift 5
   local base mb changed fp sf prev elapsed left out rc start
 
-  base=$(base_ref "$dir")
-  mb=""
-  [ -n "$base" ] && mb=$(git -C "$dir" merge-base HEAD "$base" 2>/dev/null)
+  mb=$(base_commit "$dir")
   [ -n "$mb" ] || mb=HEAD
   changed=$({ git -C "$dir" diff --name-only "$mb" 2>/dev/null; git -C "$dir" ls-files -o --exclude-standard 2>/dev/null; } \
     | grep -E "$pattern" | head -n 1)

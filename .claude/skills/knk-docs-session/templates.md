@@ -64,7 +64,7 @@ Newest first under "## Entries" in `docs/reports/sessions-archive/<YYYY-MM>.md`:
 
 Claude Code docs session (cloud), <session id>, `tier:1`, docs only; documentation follow-up of
 [#<feature issue>](https://github.com/PandiO/knk-workspace/issues/<feature issue>), written against <repo> `<branch>`
-`<commit>`, .... knk-workspace branch `claude/docs-<docs issue>` (from `<base>`), [PR #<n>](<link>) merged into
+`<commit>`, .... knk-workspace branch `feature/<docs issue>-docs` (from `<base>`), [PR #<n>](<link>) merged into
 `<base>` (merge `<sha>`)<, without a Codex review (usage limit)>. Files: <list>. Left over: <issues, or nothing>.
 [#<docs issue>](https://github.com/PandiO/knk-workspace/issues/<docs issue>) closed as completed.
 ```

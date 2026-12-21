@@ -33,7 +33,7 @@ settings the agents cannot change. Write "Nothing." when empty.)
 
 | Link | Issue | Status | Branch heads | PR | CI | How started |
 |---|---|---|---|---|---|---|
-| L1 <title> | #<n> | <Not started / Running / In review / Merged into next / Blocked (why)> | `<branch>`: <repo> `<sha>`, ... | <PR links> | <green / red / none> | <create_session session_... / subagent (reason)> |
+| L1 <title> | #<n> | <Not started / Running / In review / Merged into the chain branch / Blocked (why)> | `<branch>`: <repo> `<sha>`, ... | <PR links> | <green / red / none> | <create_session session_... / subagent (reason)> |
 
 ## 3. Coordinator decisions
 
@@ -54,8 +54,8 @@ _(Each link appends its block here when it finishes.)_
 ### 4.<n> L<n> — <title> (#<sub-issue>)
 
 1. **Scope done.** <numbered sub-items: what changed, per repo and file area>
-2. **Commits and heads.** <repo> `<branch>` at `<sha>` (<count> commits, base `<next|default>` at `<sha>`), ...
-3. **PRs.** <links>, base `<next|default>`. Not merged.
+2. **Commits and heads.** <repo> `<branch>` at `<sha>` (<count> commits, base `<chain branch>` at `<sha>`), ...
+3. **PRs.** <links>, base `<chain branch>`. Not merged.
 4. **Tests, baseline → result.**
     1. <repo>: baseline on `<base>` <counts>; result on the branch <counts>; CI run <id> <green/red>.
     2. Known reds (also red on the base): <list or "none">.
