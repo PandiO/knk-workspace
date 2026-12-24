@@ -24,7 +24,9 @@ is the developer's: steps 2 to 8 fill the report
 [reports/2026-11-17-offroad-navigation-measurements.md](../reports/2026-11-17-offroad-navigation-measurements.md).
 Time: about 1 h 30 min for the whole run (two restarts included); step 1 alone 5 min.*
 
-What `/knk road status` shows (staff, `knk.admin.road`), under the existing `walk paths:` line:
+What `/knk road status` shows (staff, `knk.admin.road`), under the existing `walk paths:` line (with
+PandiO/knk-workspace#1063 deployed, a run in game also writes the same lines to the server console, so they can be
+copied from `logs/latest.log`):
 
 1. `walk search:` searched requests since the last reset, then over the last 512 of them: found, no path, budget
    (how many ended at `max-expansions` and at `max-length`), and `length-pruned` (searches that dropped steps at the
