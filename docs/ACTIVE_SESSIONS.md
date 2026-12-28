@@ -63,7 +63,6 @@ Live tracker of in-progress work across the four Knights and Kings repos (`knk-w
 
 | Feature | Repos touched | Finished | Notes / link |
 |---|---|---|---|
-| Weekly docs drift check 2026-12-27 (#292) | knk-workspace | 2026-12-27 | [report](reports/2026-12-27-weekly-docs-check.md): no new gap, debt cap exceeded (34 open), no docs session could be started |
 
 ## Paused / blocked
 
