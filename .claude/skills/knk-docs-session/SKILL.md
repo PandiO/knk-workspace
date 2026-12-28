@@ -16,8 +16,8 @@ If your prompt says something different from this skill, the prompt wins.
 ## 1. Setup
 
 1. **Repos.** knk-workspace is attached. The code repos are public: clone what you need read-only with
-   `git clone --depth 1 -b <branch> https://github.com/PandiO/<repo>` at the branch your prompt names (`next`, or
-   `main` before the branch model applies or for a release); check out the named commit when you need the exact state.
+   `git clone --depth 1 -b <branch> https://github.com/PandiO/<repo>` at the branch your prompt names (`main`; `next`
+   for work merged there before its promotion); check out the named commit when you need the exact state.
    Attach a private repo (knk-dev-db-seed) with `add_repo` (access read) only when your prompt asks for it.
 2. **Read first.** `AGENTS.md`, the global instructions, the maintenance guide, the "In progress" table of
    `docs/ACTIVE_SESSIONS.md` read fresh (`git fetch origin`, then `git show origin/main:docs/ACTIVE_SESSIONS.md`),
@@ -28,8 +28,9 @@ If your prompt says something different from this skill, the prompt wins.
 4. **Tracker row.** Add a row for the docs issue to "In progress" on knk-workspace `main` (a detached worktree on
    `origin/main`, one commit, push `HEAD:main`; on a conflict fetch, rebase and keep both rows). Set the docs issue to
    `status:in-progress`.
-5. **Base and branch** on knk-workspace (§ 3.1): `claude/docs-<docs issue>` from `origin/next` when the code is in
-   `next`, else from `origin/main`. Run `git push --dry-run origin claude/docs-<docs issue>` before changing
+5. **Base and branch** on knk-workspace (§ 3.1): `feature/<docs issue>-docs` from `origin/main`; from `origin/next`
+   when the feature's code is only in `next` (transition, global "Branches" rule 14). Run
+   `git push --dry-run origin feature/<docs issue>-docs` before changing
    anything; a failure is a blocker (§ 5).
 
 ## 2. Writing the docs
@@ -64,12 +65,11 @@ If your prompt says something different from this skill, the prompt wins.
 
 ## 3. Merging
 
-1. **Two routes, by base.**
-    1. Base `next` (the global branch model applies): take `next`'s updates by **merge**, never rebase, then open the
-       docs PR into `next` and merge it yourself (§ 3.2), so the docs reach `main` with the feature's promotion
-       ("Branches" rules 3 and 4; the docs issue counts as `tier:1`, developer decision 2026-11-13).
-    2. Base `main` (before the branch model, or docs of a release already on trunk): rebase on `main` and merge into
-       `main`.
+1. **Into your base, merged by you.** The docs issue is `tier:1`, so you merge your own docs PR once § 3.2 holds
+   (global "Branches" rule 4). Take the base's updates by **merge**, never rebase.
+    1. Base `main` (the usual case: the feature is on `main`): the docs PR targets `main`.
+    2. Base `next` (transition: the feature's code is only in `next`): the docs PR targets `next`, so the docs reach
+       `main` with the promotion of `next`.
 2. **Before you merge:**
     1. The PR body follows [templates.md § 1](templates.md): the docs issue (`Closes PandiO/knk-workspace#<docs
        issue>`), the files, what differs from the plan and the issues filed.
@@ -85,9 +85,8 @@ If your prompt says something different from this skill, the prompt wins.
        you wait for Codex or CI before the merge, one check-in at a time is enough. Do the same for each PR of § 3.3
        once it is merged.
 3. **Agent workflow files** (`.claude/`, `.mcp.json`, `docs/ai-agents/`, `AGENTS.md`, `CLAUDE.md`) never go into the
-   docs PR ("Branches" rule 11). Put them on their own branch from `main` with a PR into `main`, merge it after the
-   same checks, then merge `main` into `next` through a PR from that branch and merge that too. A PR that mixes both
-   is split.
+   docs PR ("Branches" rule 12). Put them on their own branch from `main` with a PR into `main` and merge it after the
+   same checks (the manager's sync brings it into `next` while `next` exists). A PR that mixes both is split.
 
 ## 4. Finishing
 

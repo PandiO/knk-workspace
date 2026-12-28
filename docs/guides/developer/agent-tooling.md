@@ -1,6 +1,6 @@
 # Agent tooling: MCP servers and the fast-check hook
 
-**Status:** Active · **Last updated:** 2026-11-14 (§ 2.6 the MCP server and the web app's Playwright tests, #423); 2026-11-13 (§ 2.5 token needs Actions write for the Release workflow); 2026-11-13 (§ 2.8 restart after setting the variables, § 2.9 Playwright output ignored); 2026-11-13 (§ 1 note: Codex review comments come from the ChatGPT Codex connector app, not CI); 2026-11-13 (fast-check: which clones, JDK 25 detection, only passes cached, § 3.1, § 3.6, § 3.7, trial findings of [#331](https://github.com/PandiO/knk-workspace/issues/331)); 2026-11-12 (`add_repo` guard hook, § 4.2, developer decision 2026-11-12); 2026-11-12 (permission rule for `add_repo`, § 4, developer decision 2026-11-12); 2026-11-12 (first version, [PandiO/knk-workspace#331](https://github.com/PandiO/knk-workspace/issues/331), [DESIGN § 10](../../specs/ai-agent-workflow/DESIGN.md#10-tooling-mcp-servers-and-hooks))
+**Status:** Active · **Last updated:** 2026-12-07 (fast-check base: `main`, or `next` when nearer, PandiO/knk-workspace#1070); 2026-11-14 (§ 2.6 the MCP server and the web app's Playwright tests, #423); 2026-11-13 (§ 2.5 token needs Actions write for the Release workflow); 2026-11-13 (§ 2.8 restart after setting the variables, § 2.9 Playwright output ignored); 2026-11-13 (§ 1 note: Codex review comments come from the ChatGPT Codex connector app, not CI); 2026-11-13 (fast-check: which clones, JDK 25 detection, only passes cached, § 3.1, § 3.6, § 3.7, trial findings of [#331](https://github.com/PandiO/knk-workspace/issues/331)); 2026-11-12 (`add_repo` guard hook, § 4.2, developer decision 2026-11-12); 2026-11-12 (permission rule for `add_repo`, § 4, developer decision 2026-11-12); 2026-11-12 (first version, [PandiO/knk-workspace#331](https://github.com/PandiO/knk-workspace/issues/331), [DESIGN § 10](../../specs/ai-agent-workflow/DESIGN.md#10-tooling-mcp-servers-and-hooks))
 
 What knk-workspace configures for Claude Code sessions started in it: three MCP servers in `.mcp.json`, and in
 `.claude/settings.json` a Stop hook that compiles the component repos an agent changed, a permission rule that lets
@@ -22,7 +22,7 @@ Project skills live next to these under `.claude/skills/`; they need no settings
 Not configured here: the **Codex review** comments ("Codex Review Summary") on pull requests come from the ChatGPT Codex
 connector GitHub app, set up in the developer's ChatGPT Codex settings. It reviews each new pull request and comments
 only on findings. It is not part of CI (the `Build and test` workflows, [CI guide](ci.md)) and not a GitHub status
-check, but agents must handle every finding before a merge into `next` ([global instructions, "Branches" rule 4](../../ai-agents/GLOBAL_AGENT_INSTRUCTIONS.md#branches-releases-and-risk-tiers)).
+check, but agents must handle every finding before a merge ([global instructions, "Branches" rule 4](../../ai-agents/GLOBAL_AGENT_INSTRUCTIONS.md#branches-releases-and-risk-tiers)).
 
 ## 2. MCP servers (`.mcp.json`)
 
@@ -78,10 +78,10 @@ check, but agents must handle every finding before a merge into `next` ([global 
 2. Finds the clones of `knk-web-app`, `knk-web-api` and `knk-plugin` to check, by their `origin` URL, in both layouts
    and elsewhere on the machine; when a repo has several clones it checks only the most recently active one, and
    `KNK_FAST_CHECK_REPOS` names the clones by hand (§ 3.6).
-3. **Base.** A repo is checked only when it has source changes against `origin/next` if that exists, else the default
-   branch (`origin/HEAD`, `origin/main`, `origin/master`): commits since the merge base, staged, unstaged and untracked
-   files all count. `next` is the integration branch feature branches start from (DESIGN § 2.2), so a branch's own
-   work is what counts. The hook does not fetch; it uses the remote branches as they are locally.
+3. **Base.** A repo is checked only when it has source changes against its base: the merge base with the default
+   branch (`origin/HEAD`, `origin/main`, `origin/master`), or with `origin/next` while it exists when that one is
+   nearer (a branch started from `next` during its transition, global "Branches" rule 14). Commits since the merge
+   base, staged, unstaged and untracked files all count, so a branch's own work is what counts. The hook does not fetch; it uses the remote branches as they are locally.
 4. Only files that can break the build count: `.ts/.tsx/.js/.jsx/.json` (web app), `.cs/.csproj/.props/.targets/.sln`
    (API), `.java/.kts/.gradle/.properties/.toml` (plugin).
 5. **Only passes are remembered.** A state that passed is stored in the repo's git directory (`knk-fast-check`), so the
@@ -246,7 +246,7 @@ not have to approve each attach. `.claude/settings.json` therefore has:
 3. **Where it applies.** Only in sessions whose project is knk-workspace: a cloud session reads the repository's
    `.claude/settings.json` when it starts with that one repository, which is how coordinators start links
    (`source_url` knk-workspace). A session started in a component repo does not get the rule. The rule exists only
-   once this file is on the branch the session starts from (`main`, and `next` after the next merge of `main`).
+   once this file is on the branch the session starts from (`main`).
 4. **Remove it** by deleting the two lines (or the whole `permissions` block) from `.claude/settings.json` and
    merging that; sessions started afterwards ask again before attaching. To refuse attaches outright, add the same
    names to `permissions.deny` instead (deny wins over allow). To turn it off on one machine only, put

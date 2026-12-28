@@ -35,10 +35,9 @@ something different from this skill, the prompt and charter win.
        this link (with file and section), open decisions and sub-issue comments, files other rows claim, and the
        commands your setup needs. Work from that digest; open a source yourself only to check a point you act on. In
        your block, say that you ran it, the digest's size, and what you had to look up anyway.
-3. **Base branch.** Your prompt names it. Without one: `next` once the branch model applies (CI workflow
-   `.github/workflows/ci.yml` on knk-web-api `main` and knk-web-app `main`), otherwise the repo's default branch
-   (`main` in every repo). Never start from another feature's unmerged branch unless the
-   charter stacks you on it.
+3. **Base branch.** Your prompt names it: the chain branch `feature/<parent issue>-<slug>` (coordinator skill § 1.3;
+   `next` for a chain that was running on 2026-12-07). Without one, ask the coordinator; never guess. Never start from
+   another feature's unmerged branch unless the charter stacks you on it.
 4. **Branch.** The link's feature branch in every repo you change. Missing: create it from `origin/<base>`. Existing
    (a later link of the same feature): check it out, pull, and **merge** (never rebase) `origin/<base>` into it, at the
    start and again before the final push. A non-mechanical conflict is a blocker.
@@ -70,14 +69,14 @@ something different from this skill, the prompt and charter win.
 2. **Design is binding.** A real conflict between the binding documents and the code is a blocker with a short
    proposal, not a silent change. Details the documents leave open: take the most reversible default and log it as an
    agent decision (§ 5).
-3. **Branches:** push only to your link's branch. Never push to a default branch or to `next`, never merge into them,
-   never force-push, never delete branches. The exceptions are chain bookkeeping on knk-workspace `main` (§ 3.6) and changes to agent workflow
+3. **Branches:** push only to your link's branch (`feature/<sub-issue>-<slug>`). Never push to `main`, the chain
+   branch or `next`, never merge into them, never force-push, never delete branches. The exceptions are chain bookkeeping on knk-workspace `main` (§ 3.6) and changes to agent workflow
    files (`.claude/`, `.mcp.json`, `docs/ai-agents/`, `AGENTS.md`, `CLAUDE.md`): those go on a separate branch from
-   the repo's default branch, with their own PR into the default branch (global instructions, "Branches" rule 11).
+   `main`, with their own PR into `main` (global instructions, "Branches" rule 12).
    You open it and handle its Codex findings like your other PRs and list it in your report block; the coordinator
    merges it (coordinator skill § 7.10). Don't merge it yourself.
 4. **Behaviour-neutral where the charter says so.** Big or risky work (normally `tier:3`) goes behind the charter's
-   config flag, off by default, so it is harmless in `next`.
+   config flag, off by default, so it is harmless once the chain branch reaches `main`.
 5. **Migrations:** only where the charter allows, at most one per link, additive, made with `dotnet ef migrations add`.
    Data cleanups are scripts the developer runs after a backup, never migrations.
 6. **API:** every new endpoint gets an explicit access rule (see knk-web-api `CLAUDE.md`, default-deny). The code
@@ -107,7 +106,7 @@ something different from this skill, the prompt and charter win.
 1. **Commits** in logical chunks with the trailer of § 2.10; push after each chunk.
 2. **Compare with the baseline:** rerun the same commands. Tests must be at or above the baseline apart from known
    reds; new tests are counted separately.
-3. **Pull request** per changed repo, against your base (`next` or the default branch), with the repo's
+3. **Pull request** per changed repo, against your base (the chain branch), with the repo's
    `.github/pull_request_template.md` filled in: Summary, Testing (baseline → result), Docs impact, Admin steps,
    Changelog. `Closes PandiO/knk-workspace#<sub-issue>` in exactly one PR (the main repo of the link, normally
    knk-workspace or the first one); `Part of PandiO/knk-workspace#<sub-issue>` in the others, so an early merge does

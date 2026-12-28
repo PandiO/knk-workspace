@@ -100,7 +100,8 @@ that could apply. "No" needs a decision log id with the reason, tested against t
 
 ## 12. Phases
 
-(Filled on approval. Each phase merges into `next` on its own, behind its flag where needed.)
+(Filled on approval. Each phase merges into the chain branch on its own, behind its flag where needed; the developer
+tests the chain branch before it merges into `main`.)
 
 | Phase | Scope | Acceptance | Repos | Tier | Flag | Sub-issue | Depends on |
 |---|---|---|---|---|---|---|---|

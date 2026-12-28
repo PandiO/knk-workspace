@@ -26,10 +26,11 @@ an acceptance checklist.
    `git show origin/main:docs/ACTIVE_SESSIONS.md | awk '/^## /{p=/^## In progress/} p'` (never a local copy). Another row designing the
    same area: stop and ask the developer. Claim a row (feature, issue, branch, files) on top of `origin/main` and push
    `HEAD:main`; on a conflict fetch, rebase that one commit and keep both rows.
-3. **Branch.** The spec and the smoke-test guide are feature docs, so they go through `next` (global "Branches" rule
-   11): `claude/design-<issue>` in knk-workspace from `origin/next` (from `main` until the branch model applies). A spec
-   that already has a branch: check it out and merge (never rebase) `origin/next` into it. Then
-   `git push --dry-run origin <branch>`; a failure is a blocker.
+3. **Branch.** The spec and the smoke-test guide are feature docs on their own branch (global "Branches" rule 13):
+   `feature/<issue>-design` in knk-workspace from `origin/main`, a PR into `main` that merges once the design is
+   Decided (§ 6.5), so every implementation branch from `main` has it. A spec that already has a branch: check it out
+   and merge (never rebase) `origin/main` into it. A spec whose feature code is only in `next` (transition) branches
+   from and targets `next` instead. Then `git push --dry-run origin <branch>`; a failure is a blocker.
 4. **Writing rules.** Number every list, question and decision (DESIGN § 4.6), never dashes or bullets, so the
    developer can answer "3.2: yes". Docs and commits never name the AI model; commit trailers
    `Co-Authored-By: Claude <noreply@anthropic.com>` and `Claude-Session: <session URL>`. Every GitHub comment, issue
@@ -43,7 +44,8 @@ Ask the developer only what the sources cannot answer. Read, in this order, and 
    the feature's area.
 2. **Related specs:** `docs/specs/README.md`, then every spec the feature touches (status header and decision log
    first). A Decided decision elsewhere binds you; changing it is a question for the developer, never a silent edit.
-3. **What is built:** `docs/FEATURE_REGISTER.md`, `docs/architecture/`, and the code on `next` of the component repos
+3. **What is built:** `docs/FEATURE_REGISTER.md`, `docs/architecture/`, and the code on `main` (and on `next` while it
+   exists) of the component repos
    you touch (attach them read-only with `add_repo` when they are not in the session). Name entities, endpoints,
    services and plugin classes to reuse.
 4. **Reusable systems (required):** [reusable systems](../../../docs/architecture/reusable-systems.md). For each
@@ -103,7 +105,7 @@ Ask the developer only what the sources cannot answer. Read, in this order, and 
 
 ## 5. Proposed: hand it to the developer
 
-1. Commit, push, and open a pull request from your branch into `next` (body: summary, the open questions, the agent
+1. Commit, push, and open a pull request from your branch into `main` (body: summary, the open questions, the agent
    decisions to review, "Not merged until approved"). Don't merge it yet.
 2. Comment on the issue: spec link, PR, the numbered open questions and agent decisions, and what you need ("approve,
    or answer 3.1 and 4.2"). Swap `status:in-progress` for `status:in-review`.
@@ -121,7 +123,7 @@ Do these in order; each step leaves state a later session can resume from.
 1. **Decided.** Status line `**Decided <date>** (developer)`, every open question answered or moved to "After v1"
    with its issue. Push.
 2. **Phases.** Split the design into phases in the spec's "Phases" section: each phase a slice that can merge into
-   `next` on its own (behind its flag where needed), in dependency order, with its acceptance items. A phase that is
+   the chain branch on its own (behind its flag where needed), in dependency order, with its acceptance items. A phase that is
    too big for one link (roughly more than one repo plus tests and docs in a day's session) is split again.
 3. **Sub-issues.** One per phase under the feature's issue (`issue_write` with `parent_issue_number`), body from
    [sub-issue-template.md](sub-issue-template.md), labels: the type (`feature` or `improvement`) and exactly one
@@ -138,10 +140,11 @@ Do these in order; each step leaves state a later session can resume from.
    "Draft from the design; the link updates it to what was built".
 5. **Merge the spec.** Commit the spec and the guide, push, comment `@codex review` if the PR changed since Codex last
    reviewed it, and handle every finding (global "Branches" rule 4; at its usage limit, merge without it and say so
-   on the PR). Then merge the PR into `next` with a merge commit. Docs only, so the issue's tier is the check; no CI.
+   on the PR). Then merge the PR into `main` with a merge commit. Docs only, so the issue's tier is the check; no CI.
 6. **Charter draft.** Copy `.claude/skills/knk-coordinator/charter-template.md` to
    `docs/ai-agents/handoffs/<FEATURE>_CHAIN.md`: binding documents (the spec with its Decided date and decision ids,
-   the guide), one link per phase with its sub-issue, tier, repos, branch, base `next`, flag and gate, the gates and
+   the guide), the chain branch `feature/<issue>-<slug>`, one link per phase with its sub-issue, tier, repos, branch,
+   base (the chain branch), flag and gate, the gates and
    the order. Status "Ready to start". Leave the progress report and model to the coordinator. Commit it on top of
    `origin/main` (chain bookkeeping) and push `HEAD:main`.
 7. **Hand it to the manager** (`knk-manager`). Comment on the feature's issue, starting with the line

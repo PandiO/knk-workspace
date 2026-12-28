@@ -1,9 +1,9 @@
 # AI agent workflow: roles, branches, skills and testing
 
-**Status:** Decided 2026-11-12 (developer, voice discussion) · **Last updated:** 2026-11-16 (§ 3.2.7 and § 9.2 done: code-recipe skills, Copilot files deleted, PandiO/knk-workspace#424) · 2026-11-16 (§ 1.3, § 7, § 8.4: the manager run is built, PandiO/knk-workspace#418) · 2026-11-14 (knk-web-api's trunk renamed from `master` to `main`) · 2026-11-13 (§ 9.3 done, PandiO/knk-workspace#362) · 2026-11-12
+**Status:** Decided 2026-11-12 (developer, voice discussion); § 2 and § 5 amended 2026-12-07 (developer, `next` retired, [D17](../../ai-agents/decision-history.md#d17), PandiO/knk-workspace#1070) · **Last updated:** 2026-12-07 (§ 1.3, § 2, § 4, § 5, § 7.2) · 2026-11-16 (§ 3.2.7 and § 9.2 done: code-recipe skills, Copilot files deleted, PandiO/knk-workspace#424) · 2026-11-16 (§ 1.3, § 7, § 8.4: the manager run is built, PandiO/knk-workspace#418) · 2026-11-14 (knk-web-api's trunk renamed from `master` to `main`) · 2026-11-13 (§ 9.3 done, PandiO/knk-workspace#362) · 2026-11-12
 
-This design adds a delegation layer (intake, design, manager and coordinator roles), a `next` integration branch with
-risk tiers, project skills in knk-workspace, and CI as the gate agents must pass. It builds on the
+This design adds a delegation layer (intake, design, manager and coordinator roles), a branch model with risk tiers
+(since 2026-12-07 one branch per feature instead of a `next` integration branch, § 2), project skills in knk-workspace, and CI as the gate agents must pass. It builds on the
 [Testing and AI Tooling Review](https://claude.ai/artifact/3z7kxFhsmHPAQ9dNCFqqpz) of 2026-11-10, which still holds
 (Playwright, Testcontainers, CI, MockBukkit, Paper boot test). Where this document and older instructions differ, this
 document wins once its setup links are merged; until then the
@@ -37,30 +37,45 @@ Aims:
        fresh, stateless session per weekday run, not one long-lived session: the scheduled task "K&K manager" starts
        it and it follows the [`knk-manager` skill](../../../.claude/skills/knk-manager/SKILL.md). Everything it needs
        is on GitHub (issues, pull requests, CI, the replies on the digest issue, which it marks with a reaction once
-       handled) and in knk-workspace `main` (board, reports, charters). It also closes promoted issues and keeps
-       `main` and `next` in sync. Coordinators report to it with a comment on the chain's parent issue.
+       handled) and in knk-workspace `main` (board, reports, charters). It also closes issues whose work reached
+       `main`, merges accepted features and runs releases on the developer's go, and, until `next` is promoted and
+       deleted, keeps `main` and `next` in sync. Coordinators report to it with a comment on the chain's parent issue.
 4. **Feature coordinators and links**: as today. The coordinator starts links, checks gates and results, merges into
-   `next` (§ 5) and reports up to the manager.
+   the chain branch (§ 5) and reports up to the manager.
 5. Handoffs between roles go through GitHub issues and spec files, not chat.
 
 ## 2. Branches, releases and risk tiers
 
-1. **Trunk = production.** The default branches (`main` in every repo; knk-web-api's was `master` until 2026-11-14) move only when the
-   developer accepts a release.
-2. **`next` = integration.** One `next` branch per repo collects finished work. Feature branches start from `next`, so a
-   feature that depends on another unreviewed feature can continue the same day.
-3. **Releases are numbered tags on trunk** (for example `v0.12`). Deploys use the tag; rollback = deploy the previous
-   tag. A numbered release branch is cut from a tag only when a hotfix is needed while `next` holds unfinished work.
+Amended 2026-12-07 ([D17](../../ai-agents/decision-history.md#d17)): the `next` integration branch of the first version
+is retired. Its points 2, 5 and 6 are kept at the end of this section as history.
+
+1. **`main` = accepted work.** The default branches (`main` in every repo; knk-web-api's was `master` until 2026-11-14)
+   move only by merging a feature the developer tested and accepted, or a `tier:1` change.
+2. **One branch per feature,** `feature/<issue>-<slug>`, the same name in every repo it touches, from `main`, a PR into
+   `main`. The developer tests the feature on its own branch. The open PRs into `main` are the overview of unmerged and
+   untested work. Overlap: a feature that needs another's unmerged code stacks on that branch (at most two deep);
+   sessions working at the same time on the same area (a chain) share one feature branch named after the parent issue
+   and merge into it, and the developer tests that branch as one feature.
+3. **Releases are numbered tags on `main`** (for example `v0.12`). Deploys use the tag; rollback = deploy the previous
+   tag. A hotfix is an ordinary feature branch.
 4. **Risk tiers** are labels on each issue (`tier:1`, `tier:2`, `tier:3`), proposed by intake or design, overridable by
-   the developer. They decide how much testing a change needs before release:
+   the developer. They decide how much testing a change needs before it merges:
     1. `tier:1`: a tweak to existing behaviour (for example a command change that does not change its foundation).
-       Automated tests (unit, mock server, scenario, simulated player) are the review; the developer does a quick pass.
-    2. `tier:2`: a feature change. A short human smoke test on `next`.
-    3. `tier:3`: new foundations, schema changes, game feel. A full smoke test by the developer.
-5. **Promotion:** the developer tests `next` as a whole, using the digest's list. When accepted, `next` is merged into
-   trunk and tagged. Only the developer, or the manager on the developer's explicit go, promotes `next` to trunk.
-6. **Precondition:** merging into `next` without the developer is only safe once the API and web app tests run in CI
-   (§ 6.1). Until then coordinators keep the current rule (no merges).
+       Automated tests (unit, mock server, scenario, simulated player) are the review; its session merges it once CI
+       is green and the developer does a quick pass afterwards.
+    2. `tier:2`: a feature change. A short human smoke test on the feature branch.
+    3. `tier:3`: new foundations, schema changes, game feel. A full smoke test by the developer, behind a flag.
+5. **Merging:** once the developer accepts a feature, it merges into `main` in every repo it touches, by the developer
+   or by a session or the manager on the developer's explicit go, after the branch has taken in the latest `main`.
+6. **Transition:** `next` takes no new features; chains running on 2026-12-07 finish into it; the developer tests and
+   promotes it once, then it is deleted.
+
+History (first version, 2026-11-12): "**`next` = integration.** One `next` branch per repo collects finished work.
+Feature branches start from `next`, so a feature that depends on another unreviewed feature can continue the same day."
+"**Promotion:** the developer tests `next` as a whole, using the digest's list. When accepted, `next` is merged into
+trunk and tagged." "**Precondition:** merging into `next` without the developer is only safe once the API and web app
+tests run in CI (§ 6.1)." Retired because a feature could not be tested on its own, the branch tree did not show what
+was untested, and promoting part of `next` was confusing.
 
 ## 3. Skills
 
@@ -122,12 +137,12 @@ Aims:
        link per repo at a time.
     4. Check it: heads match, tests at or above the baseline, CI green, report block written, agent decisions logged
        with alternatives.
-    5. Merge into `next` (rule 5.2) and report to the manager; to the developer directly only for blockers.
-2. **Coordinators merge into `next` as soon as CI and the link checks pass, for every tier**, so dependent features
-   continue without waiting for the developer. The developer's review gates promotion from `next` to trunk, not the
-   merge into `next`.
-3. **Big or risky features go into `next` behind a config flag, off by default**, so unreviewed work is harmless there.
-   A rejected change is reverted or fixed in `next` before the release.
+    5. Merge into the chain branch (rule 5.2) and report to the manager; to the developer directly only for blockers.
+2. **Coordinators merge links into the chain branch as soon as CI and the link checks pass, for every tier**, so
+   later links continue without waiting for the developer. The developer's test gates the merge of the chain branch
+   into `main`, not the link merges (amended 2026-12-07; it was `next`).
+3. **Big or risky features sit behind a config flag, off by default**, so a chain branch merged into `main` is harmless
+   until the flag is switched on. A rejected change is reverted or fixed on the chain branch before it merges.
 4. Stacking a branch directly on another feature's branch is the exception, for uncertain work.
 
 ## 6. Testing and CI
@@ -157,17 +172,18 @@ Aims:
    [`knk-digest` skill](../../../.claude/skills/knk-digest/SKILL.md); the digest gained a § 7 "Manager run"
    (PandiO/knk-workspace#418). The interim digest-only task (2026-11-13) was renamed and its prompt changed.
 2. **Sections:**
-    1. Ready for the developer's test in `next`: tier, smoke-step links, biggest first.
+    1. Ready for the developer's test: open feature PRs into `main`, tier, smoke-step links, oldest first (until
+       2026-12-07: what was in `next`).
     2. Decisions needed: agent decisions to review, open design questions.
     3. Blocked, and why.
     4. Progress: chains running, links done.
     5. New raw ideas, as a nudge to shape them.
-    6. Health: CI on `next` and trunk, open `documentation` issues, stale claims.
+    6. Health: CI on `main` (and `next` while it exists), open `documentation` issues, stale claims.
     7. A link to the manager session.
 3. **Delivery through GitHub, not the NAS:** the manager posts the digest as a comment on one pinned "Daily digest"
    issue in knk-workspace. GitHub emails it, the developer can reply there, and the history stays searchable.
 4. **GitHub Actions failure emails are off** in the developer's notification settings. Feature-branch failures are the
-   agent's job. A red build on `next` or trunk is a blocker the manager reports at once; a feature-branch failure only
+   agent's job. A red build on `main` (or `next` while it exists) is a blocker the manager reports at once; a feature-branch failure only
    reaches the developer when an agent is stuck on it.
 
 ## 8. Sessions board (`docs/ACTIVE_SESSIONS.md`)

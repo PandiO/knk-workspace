@@ -1,6 +1,6 @@
 # Agent workflow decision history
 
-**Status:** Current · **Last updated:** 2026-11-27 (created by splitting the global agent instructions,
+**Status:** Current · **Last updated:** 2026-12-07 (D17, PandiO/knk-workspace#1070; created by splitting the global agent instructions,
 PandiO/knk-workspace#1021)
 
 Who decided what, when, and why, for the rules in the
@@ -52,6 +52,8 @@ Developer decision 2026-11-12: a finished row moves from the board into
 3. 2026-11-12: under the branch model, "at merge" in "Shipping a change" means the merge into `next`; closing the
    feature issue waits for the developer's promotion of `next` to trunk.
 4. 2026-11-14: knk-web-api's default branch was renamed from `master` to `main`.
+5. 2026-12-07: superseded by [D17](#d17). `next` takes no new features; work already on it finishes under this entry
+   until the developer promotes `next` once, then `next` is deleted.
 
 <a id="d5"></a>
 ## D5. Sessions merge their own pull requests into `next` outside a chain (2026-11-13)
@@ -59,6 +61,9 @@ Developer decision 2026-11-12: a finished row moves from the board into
 Developer decision 2026-11-13; it replaces the 2026-11-12 rule that such pull requests wait for the developer. The
 developer stays the gate at promotion, not at the merge into `next`. A `documentation` issue counts as `tier:1` and
 gets that label when it is created.
+
+2026-12-07 ([D17](#d17)): the checks listed here became the "ready to test" checks of a feature branch. A session
+merges its own PR into `main` only for `tier:1`; `tier:2`/`tier:3` wait for the developer's test and go.
 
 <a id="d6"></a>
 ## D6. Codex review findings before a merge (2026-11-13, 2026-11-14)
@@ -85,12 +90,15 @@ force-pushed. On knk-workspace, `main` and `next` are only protected against del
 bookkeeping can still be pushed to `main`. Tags `v*` cannot be deleted or moved anywhere. Agents act on GitHub as the
 developer, so the rulesets guard against mistakes, not against agents.
 
+2026-12-07 ([D17](#d17)): component `main` also needs the branch up to date with `main` before a merge, so CI has run
+on the combination; the `next` rules go when `next` is deleted (admin steps in PandiO/knk-workspace#1070).
+
 <a id="d9"></a>
 ## D9. Agent workflow files go straight to knk-workspace `main` (2026-11-13)
 
 Developer decision 2026-11-13. Why: every new session starts from `main`, so a rule that waits in `next` would not
 reach agents until the next promotion. A pull request that mixes workflow files with game code or feature docs is
-split.
+split. 2026-12-07 ([D17](#d17)): the follow-up merge of `main` into `next` is part of the manager's transition syncs.
 
 <a id="d10"></a>
 ## D10. Session chains: route and `add_repo` (2026-10-11 to 2026-11-14)
@@ -185,3 +193,25 @@ Token efficiency plan Phase 6 (decided by the developer 2026-11-24; PandiO/knk-w
 designs and links read `docs/architecture/reusable-systems.md` before hand-building a form, detail view, picker,
 validation or world capture, and log an opt-out as a decision. Why: no rule pointed at the form and world-task
 systems, and a heuristic flagged 19 of 63 admin pages and components added since October as possible rebuilds.
+
+<a id="d17"></a>
+## D17. One branch per feature instead of `next` (2026-12-07)
+
+1. Developer decision 2026-12-07 (PandiO/knk-workspace#1070), replacing [D4](#d4) and the `next` part of [D5](#d5).
+   Why: with `next` every feature under review shared one branch, so a feature could not be tested on its own, the
+   branch tree did not show which features were unmerged or untested, and promoting part of `next` was confusing. On
+   2026-12-06 `next` held 44 (API), 73 (plugin) and 30 (web app) feature merges unpromoted since 2026-11-19.
+2. The model: `main` holds accepted work; each feature gets `feature/<issue>-<slug>` in every repo it touches, from
+   `main`, with a PR into `main`; the developer tests a feature on its own branch and accepts it; then it merges. The
+   open PRs into `main` are the overview of unmerged and untested work. Work that overlaps stacks (one feature on
+   another's branch), or, for sessions running at the same time on the same area such as a chain, shares one feature
+   branch named after the parent issue that the sessions merge into.
+3. `tier:1` PRs merge into `main` by their own session once the ready-to-test checks hold and the branch is up to date
+   with `main`; the developer's quick pass comes after.
+4. Branch prefix `feature/` (developer's choice); the `claude/` prefix of earlier branches carries no meaning.
+5. Changelog entries become fragments in `docs/changelog.d/`, folded into `docs/CHANGELOG.md` at a release, because
+   parallel branches all editing the top of the changelog conflict.
+6. Transition: chains running on 2026-12-07 finish into `next`; the developer keeps testing `next` and promotes it
+   once; then `next` is deleted in every repo.
+7. Why `next` was there (D4) and how this keeps it: sessions still finish without waiting for the developer (a ready
+   PR instead of a merge), and dependent work continues the same day by stacking.

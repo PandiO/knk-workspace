@@ -28,14 +28,17 @@ link below. Reference issues as `PandiO/knk-workspace#n` in component repos.
 
 ## 1. Links
 
-(One row per link. Tier from the sub-issue label. Base: `next` once the branch model applies, otherwise the default
-branch; name another feature's branch only for stacked, uncertain work, DESIGN § 5.4. Flag: the config key that keeps
-risky work off in `next`, or "none".)
+(One row per link. Tier from the sub-issue label. Branch: `feature/<sub-issue>-<slug>`. Base: the chain branch
+`feature/<parent issue>-<slug>` (coordinator skill § 1.3); name another feature's branch only for stacked, uncertain
+work (global "Branches" rule 6). Flag: the config key that keeps risky work off once the chain merges into `main`, or
+"none".)
+
+**Chain branch:** `feature/<parent issue>-<slug>`, from `main`, in <repos>.
 
 | Link | Sub-issue | Tier | What | Repos | Branch | Base | Flag | Gate |
 |---|---|---|---|---|---|---|---|---|
-| L1 | #<n> | tier:<1-3> | <scope in one or two sentences> | <repos> | `claude/<feature>` | `next` | <key, default off / none> | now |
-| L2 | #<n> | tier:<1-3> | <scope> | <repos> | `claude/<feature>` | `next` | <...> | L1 merged into `next` |
+| L1 | #<n> | tier:<1-3> | <scope in one or two sentences> | <repos> | `feature/<n>-<slug>` | chain branch | <key, default off / none> | now |
+| L2 | #<n> | tier:<1-3> | <scope> | <repos> | `feature/<n>-<slug>` | chain branch | <...> | L1 merged into the chain branch |
 
 ## 2. Gates
 
