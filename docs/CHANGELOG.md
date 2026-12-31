@@ -4,6 +4,21 @@ This is a human-readable record of capabilities merged into the V3 default branc
 
 ## Unreleased — on feature branches, not merged
 
+- **Staff can copy `/knk road status` out of the server log instead of taking screenshots**
+  ([PandiO/knk-workspace#1063](https://github.com/PandiO/knk-workspace/issues/1063), the developer's request of
+  2026-12-06 during the off-road live smoke of [#698](https://github.com/PandiO/knk-workspace/issues/698); branches
+  `claude/road-status-console-1063` in knk-plugin and knk-workspace, PRs into `next`; tier:1, no flag). knk-plugin: when
+  a player (or anyone but the console) runs `/knk road status`, the plugin also writes every line they were shown to
+  the server console at INFO, as plain text without colours, in one block under `/knk road status, run by <name>:`, so
+  it lands in `logs/latest.log` in one piece and can be copied out. The console's own run is printed once, as before;
+  `/knk road status reset`, the usage line and refusals are not copied. `RoadAdminCommand.setConsoleLog` takes the
+  plugin logger (wired in `KnKPlugin`). Tests: knk-paper `RoadAdminCommandTest.Status` (three new cases: a player's
+  lines reach the logger in order with the header, the console's run is not logged again, reset and refusals are not
+  logged). knk-workspace: [off-road smoke test](guides/navigation-offroad-smoke-test.md) § 1 intro,
+  [navigation admin guide](guides/admin/navigation-and-teleports-admin-guide.md) § 2.2,
+  [commands](guides/users/commands.md) `/knk road` row.
+  **Admin steps (deploy notes):** none: no `config.yml` key, no API change, no migration.
+
 - **`/navigate` offers a landmark once: no more choosing between `landmark:Well` and `location:Well`**
   ([PandiO/knk-workspace#1058](https://github.com/PandiO/knk-workspace/issues/1058), found in the smoke test of
   [#976](https://github.com/PandiO/knk-workspace/issues/976) on 2026-12-04; branches `claude/landmark-nav-pin-1058` in

@@ -1,6 +1,6 @@
 # Navigation and teleports — admin guide
 
-**Status:** Current · **Last updated:** 2026-11-25 (§ 1 route mode node row; § 2.6 the other off-road keys; § 2.7 new: route modes and a permission group's default route mode with its deploy steps, in `next`, PandiO/knk-workspace#707, #852, docs #1033); 2026-11-22 (§ 3.2 and § 7: landmarks as warps and `/navigate` places, on `next`, PandiO/knk-workspace#976, docs #1008); 2026-11-22 (§ 2.6: `navigation.guidance-v2` is on by default and is the kill switch of the walk-trail quality pass, PandiO/knk-workspace#996, #990); 2026-11-20 (§ 1: `knk.navigate` is `default: false` and seeded to Default, `knk.navigate.any` row, PandiO/knk-workspace#845); 2026-11-18 (§ 1: the route mode nodes `knk.navigate.mode.<word>`, PandiO/knk-workspace#707); 2026-11-13 (new guide: road network setup, upkeep and reset, Road network page, warps, spawn and hub, group fees, rank perks, staff teleports and exemptions, PandiO/knk-workspace#298)
+**Status:** Current · **Last updated:** 2026-12-06 (§ 2.2: a player's `/knk road status` is also in `latest.log`, in `next`, PandiO/knk-workspace#1063); 2026-11-25 (§ 1 route mode node row; § 2.6 the other off-road keys; § 2.7 new: route modes and a permission group's default route mode with its deploy steps, in `next`, PandiO/knk-workspace#707, #852, docs #1033); 2026-11-22 (§ 3.2 and § 7: landmarks as warps and `/navigate` places, on `next`, PandiO/knk-workspace#976, docs #1008); 2026-11-22 (§ 2.6: `navigation.guidance-v2` is on by default and is the kill switch of the walk-trail quality pass, PandiO/knk-workspace#996, #990); 2026-11-20 (§ 1: `knk.navigate` is `default: false` and seeded to Default, `knk.navigate.any` row, PandiO/knk-workspace#845); 2026-11-18 (§ 1: the route mode nodes `knk.navigate.mode.<word>`, PandiO/knk-workspace#707); 2026-11-13 (new guide: road network setup, upkeep and reset, Road network page, warps, spawn and hub, group fees, rank perks, staff teleports and exemptions, PandiO/knk-workspace#298)
 **Checked against:** knk-plugin `main` `57884e9`, knk-web-api `master` `75b5a00`, knk-web-app `main` `3ba747d` (desk check); `next` only for what § 7 names
 **Related:** [player guide](../users/navigation-and-teleports-player-guide.md) (what players see; not repeated here), [commands](../users/commands.md) (§ Teleporting players, `/knk road`), [plugin configuration](plugin-configuration.md) § 4.10 `teleport` and § 4.15 `navigation`, [Game Settings](../game-settings.md), [staff web app guide § 9](staff-web-app-guide.md#9-settings-pages), [road navigation design](../../specs/navigation/DESIGN.md) § 5 and § 7, [teleport design](../../specs/teleport/DESIGN.md)
 
@@ -85,7 +85,9 @@ blocks).
   refused list. `/knk road tile uncurate` lets one tile's next build write straight through. `/knk road edge confirm
   <id|here>` keeps a stretch a build lost.
 - `/knk road tiles` lists tiles, their builder version and what waits for review; `/knk road status` shows nodes,
-  edges and tiles per world, profiles, dirty tiles and the build queue.
+  edges and tiles per world, profiles, dirty tiles and the build queue. When you run it in game, the same lines also
+  go to the server console as plain text (under `/knk road status, run by <name>:`), so you can copy them out of
+  `logs/latest.log` (in `next`, PandiO/knk-workspace#1063).
 - Street names change in the web app only (§ 2.3); the game picks them up within a minute.
 
 ### 2.3 The Road network page (web app)
